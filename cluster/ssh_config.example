@@ -1,7 +1,0 @@
-# Optional entry for ~/.ssh/config; replace YOUR_UNI with your Columbia UNI.
-Host insomnia
-    HostName insomnia.rcs.columbia.edu
-    User YOUR_UNI
-    ServerAliveInterval 60
-    ServerAliveCountMax 3
-# Keep host-key verification and normal Duo authentication enabled.
