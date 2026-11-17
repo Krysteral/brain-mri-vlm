@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-The team verified the CPU environment and W&B on Insomnia and implemented data preparation.
+The team verified the CPU environment and W&B on Insomnia and finalized the image and patient manifests.
 
 ## Study
 
@@ -18,9 +18,12 @@ Keep data, weights, credentials, profiler traces, and generated run outputs outs
 
 ## Experiment notes
 
+- [Conservative data checkpoint](experiments/data_finalization.md): finalized counts, approved annotation policy, reproducibility checks and remaining identity limitations.
 - [Similarity-threshold calibration](experiments/similarity_calibration.md): patient-held-out data-quality experiment, results and decision to retain the current thresholds. Full code and generated artifacts are linked in W&B.
 
 ## Reproduce the data
+
+Training should use **`data/prepared-v3-conservative-patients/`**, produced by the finalization step below. The version-2 image audit remains available for pair review.
 
 Source: Masoud Nickparvar's [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset), Kaggle version **2**, listed as CC BY 4.0. The source combines figshare, SARTAJ and Br35H images. Cite the dataset and retain its attribution when using it. Version 2 reports upstream deduplication; we independently audit it.
 
@@ -78,6 +81,47 @@ python -m unittest discover -s tests -v
 ```
 
 For visual pair review, open the tracked [notebooks/data_preprocessing.ipynb](notebooks/data_preprocessing.ipynb) in JupyterLab with the **Python (coms6998)** kernel and run its cells in order. It verifies the existing audit, displays accepted/rejected pairs side by side, and provides class/conflict/borderline filters. Set `SOURCE` or `AUDIT_DIR` in the first code cell if your paths differ. Review notes save under ignored `data/reviews/` and do not change manifests. Keep the notebook's outputs cleared when committing; the notebook includes the cleanup command.
+
+### Finalize patient constraints and annotation policy
+
+The [approved policy](configs/data_policy.json) pins the original inventory and recovered mapping by SHA-256. The recovery used all four original [Figshare archives](https://doi.org/10.6084/m9.figshare.1512427.v8): 1,778 image correspondences identify 212 patients. Mapping requires correlation >= 0.995 at both 64 and 256 pixels and other-patient correlation < 0.98 at 64 pixels. These thresholds recover correspondence to a source slice with an existing ID; they do not infer patient identity from anatomical similarity. See the [full recovery run](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/fniput3c) and the [threshold experiment](experiments/similarity_calibration.md).
+
+Download the small, pinned mapping artifact once; teammates do not need to repeat the original archive downloads. Run inside a compute allocation with W&B authenticated:
+
+```bash
+wandb artifact get coms6998-team32-fall2026/brain-mri-vlm/brain-mri-figshare-recovery:v0 --root data/figshare-recovery/results
+```
+
+Then finalize into a new directory:
+
+```bash
+python scripts/finalize_data.py \
+  --prepared data/prepared-v2-phash4-ncc98 \
+  --mapping data/figshare-recovery/results/patient_mapping.csv \
+  --output data/prepared-v3-conservative-patients --log-wandb
+```
+
+This stage reads manifests only; no images are copied or modified. It unions accepted image groups and confirmed patient IDs, then keeps each combined constraint group in one retained split. Training members connected to any test image/patient are excluded. It excludes all 12 training images with source-label disagreements, keeps the official test set and labels unchanged, and flags its one source-label disagreement. Remaining mixed-label training groups are quarantined after explicit annotation exclusions; the clean remainder can stay eligible. Whole eligible groups are assigned deterministically to train/validation using seed 42 and an approximately 15% validation target per class.
+
+The 11 below-threshold source correspondences retain blank patient IDs. They are not automatically excluded just for having unknown identity; image-group constraints still apply. The other 5,411 unmapped images also retain blank IDs. No threshold-based patient inference was adopted. **This is not a fully patient-disjoint dataset:** the guarantees cover recovered IDs and accepted image groups, while unknown patients can still overlap.
+
+| Class | Train | Validation | Test | Excluded |
+| --- | ---: | ---: | ---: | ---: |
+| glioma | 1,023 | 181 | 400 | 196 |
+| meningioma | 890 | 157 | 400 | 353 |
+| notumor | 684 | 121 | 400 | 595 |
+| pituitary | 682 | 120 | 400 | 598 |
+| Total | 3,279 | 579 | 1,600 | 1,742 |
+
+Exclusion reasons are 1,730 connected to test and 12 source-label disagreements (reasons are mutually exclusive). All 7,200 original images are accounted for. No recovered patient or accepted image constraint crosses retained splits. `inventory.csv` preserves original image group IDs and adds patient status, patient key, source label and disagreement flags; `label_disagreements.csv` and `withheld_identities.csv` provide explicit review lists. `summary.json` records policy, input/code/output checksums and limitations. Every CSV is deterministic; existing output directories are never overwritten. The original audit/notebook remain unchanged.
+
+Published checkpoint: **`brain-mri-manifests:v2`**, [W&B finalization run](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/lnqg1zfw). This artifact version contains the **v3 data policy**; artifact version numbers and data-policy versions are separate. You can download the shared manifests instead of regenerating them:
+
+```bash
+wandb artifact get coms6998-team32-fall2026/brain-mri-vlm/brain-mri-manifests:v2 --root data/prepared-v3-conservative-patients
+```
+
+`cluster/finalize_data.sbatch` runs this metadata-only stage in a separate small CPU allocation if no interactive allocation is active. It expects the audit and mapping to exist; override `MRI_AUDIT_DIR`, `MRI_MAPPING_PATH` and `MRI_DATA_OUTPUT` as needed. `cluster/prepare_data.sbatch` still produces the initial image audit. All data and generated manifests remain ignored by Git; W&B stores the shared artifacts.
 
 ## Cluster readiness
 
