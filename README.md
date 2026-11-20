@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-The team verified the CPU environment and W&B on Insomnia and finalized the image and patient manifests.
+Status: **Precision checks are complete.** The frozen data, RTX A6000 runtime, shared evaluator, and FP16/INT8/INT4 MRI inference were verified on Insomnia with W&B tracking. See the [precision check results](experiments/03-precision-check/).
 
 ## Study
 
@@ -12,12 +12,13 @@ Use one fixed NVIDIA GPU type and one batch size chosen on the baseline. Measure
 
 ## Reproduction status
 
-Environment versions, exact GPU, dataset manifests, model revision, and commands will be frozen after the cluster smoke test. `requirements.in` is a dependency inventory, not a tested lockfile. Do not compare benchmark results across unpinned environments.
+The verified precision check environment is pinned in [requirements-cluster.txt](requirements-cluster.txt); model revision, GPU type, prompt, and evaluation settings are pinned in [precision check configuration](configs/precision_check.json). The [run evidence](experiments/03-precision-check/runs/13924504/) records the actual environment, executed code hashes, predictions, and W&B links. These are runtime smoke checks on eight validation images, not benchmark or full validation results. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
 
-Keep data, weights, credentials, profiler traces, and generated run outputs outside Git; publish selected artifacts through the shared W&B project.
+Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Precision check results and logs are in `experiments/03-precision-check/` and the model runs are also published through the shared W&B project.
 
-## Experiment notes
+## Experiments
 
+- [Precision checks](experiments/03-precision-check/)
 - [Conservative data checkpoint](experiments/data_finalization.md): finalized counts, approved annotation policy, reproducibility checks and remaining identity limitations.
 - [Similarity-threshold calibration](experiments/similarity_calibration.md): patient-held-out data-quality experiment, results and decision to retain the current thresholds. Full code and generated artifacts are linked in W&B.
 
@@ -125,9 +126,18 @@ wandb artifact get coms6998-team32-fall2026/brain-mri-vlm/brain-mri-manifests:v2
 
 ## Cluster readiness
 
-Confirm the course Slurm account, partition, and GPU type before submitting work.
+The verified precision check setup uses Slurm account `edu`, partition `short`, one RTX A6000, Python 3.11.18, PyTorch 2.9.1+cu126, Transformers 4.57.1, and bitsandbytes 0.48.2. See the [precision check results and logs](experiments/03-precision-check/).
 
-`requirements.in` lists candidate dependencies. Install a compatible CUDA PyTorch/torchvision build and resolve the remaining packages in a cluster Python environment. Package pins and complete installation commands will be added after verification.
+From the repository on the login node, after preparing the environment and inputs:
+
+```bash
+mkdir -p logs
+sbatch cluster/precision_check.sbatch
+```
+
+This verifies the source files, runs the tests, and evaluates the fixed eight-image sample in FP16, INT8, and INT4. It does not run training, full validation, final testing, or performance benchmarks. The LoRA training job handles checkpoint merging.
+
+The earlier CUDA-only smoke script is retained for a lightweight environment diagnostic using a Python venv:
 
 From the repository on Insomnia, with the chosen modules loaded and environment prepared:
 
@@ -137,4 +147,4 @@ export SMOLMRI_VENV=/absolute/path/to/venv
 sbatch --account=COURSE_ACCOUNT --partition=COURSE_PARTITION --gres=gpu:VERIFIED_TYPE:1 cluster/smoke.sbatch
 ```
 
-Replace the placeholders with verified allocation values; the GPU request syntax must match the cluster. The smoke job runs `scripts/check_environment.py` to report package/GPU information and check FP16 CUDA execution. Model loading, LoRA merging, and INT8/INT4 compatibility still need separate checks.
+Replace the placeholders with verified allocation values; the GPU request syntax must match the cluster. This smoke job runs `scripts/check_environment.py` to report package/GPU information and check FP16 CUDA execution. The precision check job adds model inference and quantization compatibility checks.
