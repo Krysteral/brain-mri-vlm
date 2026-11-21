@@ -12,6 +12,13 @@ INVENTORY_SHA256 = 'ac8bc157c04710da31110c741fe8afa9984e78d9befaa18726d3d1727d3c
 EXPECTED = {'train': 3279, 'validation': 579, 'test': 1600, 'excluded': 1742}
 
 
+def config_snapshot(root, name, legacy_name):
+    """Find a saved config under its descriptive or original filename."""
+    folder = root / 'source' / 'configs'
+    path = folder / f'{name}.json'
+    return path if path.is_file() else folder / f'{legacy_name}.json'
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
