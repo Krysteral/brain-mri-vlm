@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-Status: **Precision checks are complete.** The frozen data, RTX A6000 runtime, shared evaluator, and FP16/INT8/INT4 MRI inference were verified on Insomnia with W&B tracking. See the [precision check results](experiments/03-precision-check/).
+Status: **Zero-shot validation is complete.** Pretrained FP16 SmolVLM evaluated all 579 frozen validation images on Insomnia: **41.45% accuracy, 0.2662 macro-F1, and 0 invalid responses**. It predicted only glioma and notumor; meningioma and pituitary recall were zero. See the [zero-shot predictions and scores](experiments/04-zero-shot/).
 
 ## Study
 
@@ -12,9 +12,9 @@ Use one fixed NVIDIA GPU type and one batch size chosen on the baseline. Measure
 
 ## Reproduction status
 
-The verified precision check environment is pinned in [requirements-cluster.txt](requirements-cluster.txt); model revision, GPU type, prompt, and evaluation settings are pinned in [precision check configuration](configs/precision_check.json). The [run evidence](experiments/03-precision-check/runs/13924504/) records the actual environment, executed code hashes, predictions, and W&B links. These are runtime smoke checks on eight validation images, not benchmark or full validation results. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
+The verified environment is pinned in [requirements-cluster.txt](requirements-cluster.txt). The [precision check configuration](configs/precision_check.json) selects the eight-image compatibility sample. The [zero-shot configuration](configs/zero_shot.json) keeps the same model revision, GPU, prompt, parser, and generation protocol while selecting all validation images. The [precision check results](experiments/03-precision-check/runs/13924504/) and [zero-shot results](experiments/04-zero-shot/runs/13925021/) record the actual environment, executed source, predictions, verification, and W&B links. Zero-shot evaluation measures validation quality. Neither run measures throughput. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
 
-Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Precision check results and logs are in `experiments/03-precision-check/` and the model runs are also published through the shared W&B project.
+Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Run records and logs are in `experiments/03-precision-check/` and `experiments/04-zero-shot/`; runs and checkpoint artifacts are also published through the shared W&B project.
 
 ## Experiments
 
