@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-Status: **Zero-shot validation is complete.** Pretrained FP16 SmolVLM evaluated all 579 frozen validation images on Insomnia: **41.45% accuracy, 0.2662 macro-F1, and 0 invalid responses**. It predicted only glioma and notumor; meningioma and pituitary recall were zero. See the [zero-shot predictions and scores](experiments/04-zero-shot/).
+Status: **Zero-shot validation is complete.** Pretrained FP16 SmolVLM evaluated all 579 frozen validation images on Insomnia: **41.45% accuracy, 0.2662 macro-F1, and 0 invalid responses**. It predicted only glioma and notumor; meningioma and pituitary recall were zero. See the [zero-shot predictions and scores](experiments/04-zero-shot/). Job `13927137` is running [LoRA training and merge verification](configs/lora_finetune.json). Submit the same configuration with `sbatch cluster/lora_finetune.sbatch`.
 
 ## Study
 
