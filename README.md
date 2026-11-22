@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-Status: **Zero-shot validation is complete.** Pretrained FP16 SmolVLM evaluated all 579 frozen validation images on Insomnia: **41.45% accuracy, 0.2662 macro-F1, and 0 invalid responses**. It predicted only glioma and notumor; meningioma and pituitary recall were zero. See the [zero-shot predictions and scores](experiments/04-zero-shot/). Job `13927137` is running [LoRA training and merge verification](configs/lora_finetune.json). Submit the same configuration with `sbatch cluster/lora_finetune.sbatch`.
+Status: **LoRA training and merging are complete.** One LoRA training run produced a verified merged FP16 model: **86.01% validation accuracy, 0.8620 macro-F1, and 0 invalid responses** on all 579 frozen validation images. The pretrained zero-shot reference was 41.45% accuracy and 0.2662 macro-F1. See the [epoch results, checkpoints and merge checks](experiments/05-lora-finetune/).
 
 ## Study
 
@@ -12,12 +12,14 @@ Use one fixed NVIDIA GPU type and one batch size chosen on the baseline. Measure
 
 ## Reproduction status
 
-The verified environment is pinned in [requirements-cluster.txt](requirements-cluster.txt). The [precision check configuration](configs/precision_check.json) selects the eight-image compatibility sample. The [zero-shot configuration](configs/zero_shot.json) keeps the same model revision, GPU, prompt, parser, and generation protocol while selecting all validation images. The [precision check results](experiments/03-precision-check/runs/13924504/) and [zero-shot results](experiments/04-zero-shot/runs/13925021/) record the actual environment, executed source, predictions, verification, and W&B links. Zero-shot evaluation measures validation quality. Neither run measures throughput. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
+The verified environment is pinned in [requirements-cluster.txt](requirements-cluster.txt). The [precision check configuration](configs/precision_check.json) selects the eight-image compatibility sample. The [zero-shot configuration](configs/zero_shot.json) keeps the same model revision, GPU, prompt, parser, and generation protocol while selecting all validation images. The [precision check results](experiments/03-precision-check/runs/13924504/) and [zero-shot results](experiments/04-zero-shot/runs/13925021/) record the actual environment, executed source, predictions, verification, and W&B links. The [LoRA configuration](configs/lora_finetune.json) fixes the LoRA/selection/merge protocol; its [evidence](experiments/05-lora-finetune/runs/13927137/) also includes training losses, every epoch's predictions, merge checks, and downloadable checkpoint identities. Zero-shot and LoRA evaluations measure validation quality. Timing is measured separately. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
 
-Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Run records and logs are in `experiments/03-precision-check/` and `experiments/04-zero-shot/`; runs and checkpoint artifacts are also published through the shared W&B project.
+Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Run records and logs are in `experiments/03-precision-check/`, `experiments/04-zero-shot/`, and `experiments/05-lora-finetune/`; runs and checkpoint artifacts are also published through the shared W&B project.
 
 ## Experiments
 
+- [LoRA training and merge](experiments/05-lora-finetune/)
+- [Zero-shot validation](experiments/04-zero-shot/)
 - [Precision checks](experiments/03-precision-check/)
 - [Conservative data checkpoint](experiments/data_finalization.md): finalized counts, approved annotation policy, reproducibility checks and remaining identity limitations.
 - [Similarity-threshold calibration](experiments/similarity_calibration.md): patient-held-out data-quality experiment, results and decision to retain the current thresholds. Full code and generated artifacts are linked in W&B.
