@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-Status: **LoRA training and merging are complete.** One LoRA training run produced a verified merged FP16 model: **86.01% validation accuracy, 0.8620 macro-F1, and 0 invalid responses** on all 579 frozen validation images. The pretrained zero-shot reference was 41.45% accuracy and 0.2662 macro-F1. See the [epoch results, checkpoints and merge checks](experiments/05-lora-finetune/). **The FP16 benchmark is implemented and awaiting cluster execution; performance and final-test results have not been measured.**
+Status: **LoRA training and merging are complete.** One LoRA training run produced a verified merged FP16 model: **86.01% validation accuracy, 0.8620 macro-F1, and 0 invalid responses** on all 579 frozen validation images. The pretrained zero-shot reference was 41.45% accuracy and 0.2662 macro-F1. See the [epoch results, checkpoints and merge checks](experiments/05-lora-finetune/). **The FP16 benchmark is awaiting a two-hour GPU reservation; performance and final-test results have not been measured.**
 
 ## Study
 
