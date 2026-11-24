@@ -1,0 +1,36 @@
+{
+  "status": "GPU benchmark running; completion not yet verified",
+  "date": "2026-11-16",
+  "timezone": "America/New_York",
+  "gpu_job": {
+    "id": 13932242,
+    "last_observed_state": "RUNNING",
+    "reason": null,
+    "requested_gpu": "A6000:1",
+    "requested_cpus": 4,
+    "requested_memory_gib": 16,
+    "time_limit": "02:00:00",
+    "estimate_is_not_a_guarantee": true,
+    "memory_adjustment": "Reduced pending reservation from 32 to 16 GiB using scontrol update JobId=13932242 MinMemoryNode=16384; existing job and queue age retained",
+    "node": "ins094",
+    "start_time": "2026-11-16T13:19:34",
+    "allocated_cpus": 4
+  },
+  "cpu_preflight_job": {
+    "id": 13932248,
+    "last_observed_state": "COMPLETED",
+    "node": "ins084",
+    "partition": "short",
+    "note": "Tests, 12 checkpoint file hashes, and eight-image batching audit passed; no GPU timing in this job",
+    "exit_code": "0:0",
+    "elapsed": "00:03:15",
+    "unit_tests_passed": 32
+  },
+  "evidence_publisher_job": {
+    "id": 13932262,
+    "last_observed_state": "PENDING",
+    "reason": "Dependency",
+    "dependency": "afterok:13932242"
+  },
+  "verification_boundary": "CPU preflight completion verified after reconnecting; GPU and publisher were still queued. Scheduler estimates are not guarantees."
+}
