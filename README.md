@@ -2,7 +2,7 @@
 
 Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI classification. COMS 6998 HPML, Fall 2026, Team 32.
 
-Status: **Stage profiling is complete, including verified W&B evidence and CPU-only recovery of a trace-accounting error.** CPU preprocessing is the main measured cost (**74.17%**), followed by vision encoding (**13.76%**). Three saved CUDA traces show **18.83% GPU activity** within batch windows. The [profiling records](experiments/07-stage-profile/) include traces and processing logs. The canonical [FP16 baseline](experiments/06-baseline-benchmark/) remains **2.8004 images/s, 1428.367 ms mean batch latency, 2.776 GiB peak allocated memory, and validation macro-F1 0.856293**.
+Status: **Stage profiling is complete, including verified W&B evidence and CPU-only recovery of a trace-accounting error.** CPU preprocessing is the main measured cost (**74.17%**), followed by vision encoding (**13.76%**). Three saved CUDA traces show **18.83% GPU activity** within batch windows. The [profiling records](experiments/07-stage-profile/) include traces and processing logs. The canonical [FP16 baseline](experiments/06-baseline-benchmark/) remains **2.8004 images/s, 1428.367 ms mean batch latency, 2.776 GiB peak allocated memory, and validation macro-F1 0.856293**. A matched [image-size comparison](configs/image_size.json) is now implemented and awaiting cluster verification before the midpoint report.
 
 ## Study
 
