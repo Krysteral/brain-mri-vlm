@@ -4,6 +4,8 @@ Profile-driven inference optimization of SmolVLM-500M for four-class brain MRI c
 
 Status: **The first inference optimization is verified.** The [image-size comparison](experiments/08-image-size/) reduces the longest edge from 2,048 to 1,024 pixels at fixed batch 4 and achieves **2.99x speedup**, **45.8% lower peak allocated GPU memory**, and validation macro-F1 **0.8591 versus 0.8563**, with zero invalid outputs. Both settings ran on the same A6000 allocation with three repeated timing trials and full validation.
 
+Midpoint report: [editable Word](output/docx/brain-mri-vlm-midpoint-report.docx), [PDF](output/pdf/brain-mri-vlm-midpoint-report.pdf), and [report and references](reports/midpoint/report.md). The nine-page written report includes the verified first optimization.
+
 ## Study
 
 Zero-shot evaluation → one LoRA fine-tune → merged FP16 baseline → profile → 2–3 targeted optimizations → matched performance and quality evaluation.
@@ -14,7 +16,7 @@ Use one fixed NVIDIA GPU type and one batch size chosen on the baseline. Measure
 
 The verified environment is pinned in [requirements-cluster.txt](requirements-cluster.txt). The [precision check configuration](configs/precision_check.json) selects the eight-image compatibility sample. The [zero-shot configuration](configs/zero_shot.json) keeps the same model revision, GPU, prompt, parser, and generation protocol while selecting all validation images. The [precision check results](experiments/03-precision-check/runs/13924504/) and [zero-shot results](experiments/04-zero-shot/runs/13925021/) record the actual environment, executed source, predictions, verification, and W&B links. The [LoRA configuration](configs/lora_finetune.json) fixes the LoRA/selection/merge protocol; its [evidence](experiments/05-lora-finetune/runs/13927137/) also includes training losses, every epoch's predictions, merge checks, and downloadable checkpoint identities. Zero-shot and LoRA evaluations measure validation quality. The [benchmark results](experiments/06-baseline-benchmark/runs/13932242/) include the verified batch sweep, frozen batch-4 timing/quality baseline, and downloaded W&B evidence. The [profiling results](experiments/07-stage-profile/) include stage measurements, three compressed CUDA traces, unchanged-output checks, and verified W&B profile/artifact records. A clean-room reinstall of the dependency snapshot has not been repeated. `requirements.in` remains the broader dependency inventory.
 
-Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Run records and logs are in `experiments/03-precision-check/`, `experiments/04-zero-shot/`, `experiments/05-lora-finetune/`, `experiments/06-baseline-benchmark/`, and `experiments/07-stage-profile/`; runs and checkpoint artifacts are also published through the shared W&B project.
+Keep source images, weights, credentials, large profiler traces, and W&B caches outside Git. Run records and logs are in `experiments/03-precision-check/` through `experiments/08-image-size/`; runs and checkpoint artifacts are also published through the shared W&B project.
 
 ## Experiments
 
