@@ -28,7 +28,14 @@ cluster/*.local
 *.pth
 *.ckpt
 
-/docs/
 /COMS 6998 Proposal.pdf
 /HPML-Final-Project-Fall2026.pdf
 /cluster/ssh_config.example
+
+/notebooks/
+/output/
+/reports/
+/requirements/
+/tests/
+/docs/
+*.md
