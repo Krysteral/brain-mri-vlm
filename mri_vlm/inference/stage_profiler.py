@@ -16,7 +16,8 @@ import traceback
 
 from mri_vlm import naming
 from mri_vlm.common import PREPARED, read_csv, REPO
-from mri_vlm.inference.benchmark import load_images, cpu_inputs, telemetry, configure_processor
+from mri_vlm.inference.benchmark import load_images, cpu_inputs, telemetry, configure_processor, check_decode
+from mri_vlm.inference.label_scoring import generation_position_ids, pick_labels
 from mri_vlm.inference.evaluate import parse_prediction, runtime_snapshot, write_json
 from mri_vlm.inference.stage_timing import stage_times, summarize_stages, trace_summary, nvidia_uuid
 from mri_vlm.inference.workload import scheduled_batch, workload, trim_after_eos
@@ -91,15 +92,26 @@ def infer(model,processor,cfg,rows,source,prompt,recorder):
     with recorder.span('transfer',True):
         inputs=inputs.to('cuda')
         inputs['pixel_values']=inputs['pixel_values'].to(torch.float16)
-    with torch.inference_mode():
-        output=model.generate(**inputs,max_new_tokens=cfg['max_new_tokens'],
-                              do_sample=cfg['do_sample'],num_beams=cfg['num_beams'])
-    with recorder.span('postprocessing'):
-        ids=[trim_after_eos(tokens,model.generation_config.eos_token_id) for tokens in output[:,width:].tolist()]
-        answers=processor.batch_decode(ids,skip_special_tokens=True)
-        predictions=[dict(path=row['path'],true_label=row['label'],raw_response=answer.strip(),
-                          prediction=parse_prediction(answer),generated_token_ids=tokens)
-                     for row,tokens,answer in zip(rows,ids,answers)]
+    if cfg.get('decode')=='label-scoring':
+        with torch.inference_mode():
+            output=model(**inputs,position_ids=generation_position_ids(inputs['attention_mask']),
+                         use_cache=False,logits_to_keep=1)
+        with recorder.span('postprocessing'):
+            scored=pick_labels(output.logits[:,-1,:],cfg['label_token_ids'])
+            ids=[[s['token_id']] for s in scored]
+            predictions=[dict(path=row['path'],true_label=row['label'],raw_response=s['prediction'],
+                              prediction=s['prediction'],generated_token_ids=[s['token_id']])
+                         for row,s in zip(rows,scored)]
+    else:
+        with torch.inference_mode():
+            output=model.generate(**inputs,max_new_tokens=cfg['max_new_tokens'],
+                                  do_sample=cfg['do_sample'],num_beams=cfg['num_beams'])
+        with recorder.span('postprocessing'):
+            ids=[trim_after_eos(tokens,model.generation_config.eos_token_id) for tokens in output[:,width:].tolist()]
+            answers=processor.batch_decode(ids,skip_special_tokens=True)
+            predictions=[dict(path=row['path'],true_label=row['label'],raw_response=answer.strip(),
+                              prediction=parse_prediction(answer),generated_token_ids=tokens)
+                         for row,tokens,answer in zip(rows,ids,answers)]
     if len(recorder.calls)!=max(map(len,ids)) or sum(x['name']=='vision' for x in recorder.spans)!=1:
         raise ValueError('Unexpected generation/cache/vision call count')
     if recorder.calls[0]['sequence_length']!=width or any(c['sequence_length']!=1 or c['pixels'] for c in recorder.calls[1:]):
@@ -146,6 +158,7 @@ def main():
         processor=AutoProcessor.from_pretrained(args.checkpoint,local_files_only=True)
         processor.tokenizer.padding_side=baseline['padding_side']
         configure_processor(processor,baseline)
+        check_decode(processor,baseline)
         model=AutoModelForImageTextToText.from_pretrained(args.checkpoint,local_files_only=True,
             dtype=torch.float16,attn_implementation=baseline['attention'],use_safetensors=True).to('cuda').eval()
         if any(p.dtype!=torch.float16 or str(p.device)!='cuda:0' for p in model.parameters()):

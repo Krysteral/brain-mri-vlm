@@ -12,6 +12,7 @@ import traceback
 from mri_vlm import naming
 from mri_vlm.common import PREPARED, read_csv, REPO
 from mri_vlm.inference.evaluate import parse_prediction, runtime_snapshot, score_predictions, select_sample, write_json
+from mri_vlm.inference.label_scoring import label_token_ids, score_batch
 from mri_vlm.inference.prediction_check import verify_predictions
 from mri_vlm.inference.workload import scheduled_batch, summarize, trim_after_eos, workload
 
@@ -46,6 +47,21 @@ def configure_processor(processor, cfg):
     image.size = {'longest_edge': edge}
 
 
+def check_decode(processor, cfg):
+    """Opt-in label scoring; the pinned token ids must match this tokenizer."""
+    mode = cfg.get('decode', 'generate')
+    if mode == 'generate':
+        if 'label_token_ids' in cfg:
+            raise ValueError('label_token_ids is only valid with label-scoring decode')
+        return
+    if mode != 'label-scoring':
+        raise ValueError(f'Unknown decode mode {mode!r}')
+    if cfg['padding_side'] != 'left':
+        raise ValueError('Label scoring reads the last position, so prompts must be left-padded')
+    if label_token_ids(processor.tokenizer) != cfg['label_token_ids']:
+        raise ValueError('Tokenizer label tokens differ from the pinned label_token_ids')
+
+
 def infer_batch(model, processor, cfg, rows, source, prompt):
     import torch
     images = load_images(rows, source)
@@ -55,6 +71,15 @@ def infer_batch(model, processor, cfg, rows, source, prompt):
     pixel_shape = list(inputs['pixel_values'].shape)
     inputs = inputs.to('cuda')
     inputs['pixel_values'] = inputs['pixel_values'].to(torch.float16)
+    if cfg.get('decode') == 'label-scoring':
+        scored = score_batch(model, inputs, cfg['label_token_ids'])
+        return [dict(path=row['path'], true_label=row['label'], raw_response=s['prediction'],
+                     prediction=s['prediction'], generated_token_ids=[s['token_id']],
+                     label_logits=s['label_logits'], margin=s['margin'],
+                     top_token_is_label=s['top_token_is_label'],
+                     image_size=list(image.size), input_tokens=length, padded_input_tokens=width,
+                     pixel_values_shape=[1, *pixel_shape[1:]], batch_pixel_values_shape=pixel_shape)
+                for row, image, length, s in zip(rows, images, lengths, scored)]
     with torch.inference_mode():
         output = model.generate(**inputs, max_new_tokens=cfg['max_new_tokens'],
                                 do_sample=cfg['do_sample'], num_beams=cfg['num_beams'])
@@ -137,6 +162,7 @@ def main():
         processor = AutoProcessor.from_pretrained(args.checkpoint, local_files_only=True)
         processor.tokenizer.padding_side = cfg['padding_side']
         configure_processor(processor, cfg)
+        check_decode(processor, cfg)
         write_json(args.output/'processor.json', json.loads(processor.image_processor.to_json_string()))
         model = AutoModelForImageTextToText.from_pretrained(args.checkpoint, local_files_only=True,
                     dtype=torch.float16, attn_implementation=cfg['attention'], use_safetensors=True).to('cuda').eval()
