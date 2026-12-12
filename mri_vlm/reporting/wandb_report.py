@@ -14,8 +14,15 @@ ENTITY = 'coms6998-team32-fall2026'
 PROJECT = 'brain-mri-vlm'
 TITLE = 'Brain MRI VLM: inference results'
 
-# Job types of the runs that carry results (evidence/publisher runs are left out).
-PAIRED_JOB_TYPES = ['image-size']
+# Paired experiments: (job type, heading, reference prefix, variant prefix, short names, extra scalars).
+# Each run logs `<prefix>/<metric>` for both sides plus speedup and macro_f1_change.
+PAIRS = [
+    ('image-size', 'Image budget: 2,048 px vs 1,024 px', 'baseline', 'image1024',
+     ('2,048 px', '1,024 px'), []),
+    ('label-scoring', 'Decode: generate vs label scoring, both at 1,024 px', 'generate', 'label_scoring',
+     ('generate', 'label scoring'), [('Images where label scoring differs from generate', 'label_disagreement'),
+                                     ('Images whose top token is not a label', 'top_token_not_label')]),
+]
 PROFILE_JOB_TYPES = ['stage-profile-evidence']
 VARIANT_JOB_TYPES = ['image-size', 'label-scoring', 'quantization', 'combined']
 
@@ -33,8 +40,25 @@ def runset(wr, name, job_types):
     return wr.Runset(entity=ENTITY, project=PROJECT, name=name, filters=job_filter(job_types))
 
 
+def paired_section(wr, job_type, heading, ref, var, names, extras):
+    a, b = names
+    return [
+        wr.H3(text=heading),
+        wr.PanelGrid(
+            runsets=[runset(wr, heading, [job_type])],
+            panels=[
+                wr.BarPlot(title=f'{m}: {a} vs {b}', metrics=[f'{ref}/{m}', f'{var}/{m}'], orientation='h')
+                for m in PAIRED_METRICS
+            ] + [
+                wr.BarPlot(title=f'Stage time per batch (ms): {a} vs {b}',
+                           metrics=[f'{v}/stage_ms/{s}' for s in STAGES for v in (ref, var)], orientation='h'),
+                wr.ScalarChart(title='Speedup (x)', metric='speedup'),
+                wr.ScalarChart(title='Macro-F1 change', metric='macro_f1_change'),
+            ] + [wr.ScalarChart(title=title, metric=key) for title, key in extras]),
+    ]
+
+
 def build(wr):
-    paired = runset(wr, 'Paired comparisons', PAIRED_JOB_TYPES)
     blocks = [
         wr.MarkdownBlock(text=(
             'Merged FP16 LoRA SmolVLM-500M on one RTX A6000, batch 4, 4 CPU threads. '
@@ -65,20 +89,11 @@ def build(wr):
                 wr.BarPlot(title='Baseline stage share of batch time',
                            metrics=[f'stage_fraction/{s}' for s in STAGES], orientation='h'),
             ]),
-        wr.H2(text='Baseline versus each variant'),
-        wr.PanelGrid(
-            runsets=[paired],
-            panels=[
-                wr.BarPlot(title=f'{m}: baseline vs 1,024 px',
-                           metrics=[f'baseline/{m}', f'image1024/{m}'], orientation='h')
-                for m in PAIRED_METRICS
-            ] + [
-                wr.BarPlot(title='Stage time per batch (ms): baseline vs 1,024 px',
-                           metrics=[f'{v}/stage_ms/{s}' for s in STAGES
-                                    for v in ('baseline', 'image1024')], orientation='h'),
-                wr.ScalarChart(title='Speedup (x)', metric='speedup'),
-                wr.ScalarChart(title='Macro-F1 change', metric='macro_f1_change'),
-            ]),
+        wr.H2(text='Each optimization against its reference'),
+    ]
+    for pair in PAIRS:
+        blocks += paired_section(wr, *pair)
+    blocks += [
         wr.H2(text='All optimization runs'),
         wr.PanelGrid(runsets=[runset(wr, 'Variants', VARIANT_JOB_TYPES)],
                      panels=[wr.RunComparer(diff_only='split')]),
