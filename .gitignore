@@ -35,7 +35,7 @@ cluster/*.local
 /notebooks/
 /output/
 /reports/
-/requirements/
 /tests/
 /docs/
 *.md
+!/README.md
