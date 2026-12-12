@@ -1,0 +1,111 @@
+"""Build the team's W&B results report from the logged runs.
+
+Run from the repository root with W&B authenticated:
+
+    WANDB_BASE_URL=https://api.forge.coreweave.com python -m mri_vlm.reporting.wandb_report --save
+
+Without --save it only prints the report outline. Pass --report-url to
+replace an existing report instead of creating a new one. The optimization
+overview uses VARIANT_JOB_TYPES to select runs.
+"""
+import argparse
+
+ENTITY = 'coms6998-team32-fall2026'
+PROJECT = 'brain-mri-vlm'
+TITLE = 'Brain MRI VLM: inference results'
+
+# Job types of the runs that carry results (evidence/publisher runs are left out).
+PAIRED_JOB_TYPES = ['image-size']
+PROFILE_JOB_TYPES = ['stage-profile-evidence']
+VARIANT_JOB_TYPES = ['image-size', 'label-scoring', 'quantization', 'combined']
+
+STAGES = ['preprocessing', 'transfer', 'vision', 'prefill', 'decode', 'other']
+PAIRED_METRICS = ['mean_batch_ms', 'p95_batch_ms', 'throughput_images_s',
+                  'peak_allocated_bytes', 'macro_f1']
+
+
+def job_filter(job_types):
+    quoted = ', '.join(f"'{j}'" for j in job_types)
+    return f"Metric('JobType') in [{quoted}]"
+
+
+def runset(wr, name, job_types):
+    return wr.Runset(entity=ENTITY, project=PROJECT, name=name, filters=job_filter(job_types))
+
+
+def build(wr):
+    paired = runset(wr, 'Paired comparisons', PAIRED_JOB_TYPES)
+    blocks = [
+        wr.MarkdownBlock(text=(
+            'Merged FP16 LoRA SmolVLM-500M on one RTX A6000, batch 4, 4 CPU threads. '
+            'Each of three trials uses 10 warm-up batches and 50 measured batches, with the '
+            'baseline and its variant in the same allocation. Quality gate: validation '
+            'macro-F1 within 0.02 of the baseline and zero invalid outputs. '
+            'Panels read the logged runs, so new runs update them.')),
+        wr.H2(text='Quality from zero-shot to the FP16 baseline'),
+        wr.PanelGrid(
+            runsets=[runset(wr, 'Zero-shot and baseline', ['zero-shot', 'baseline-benchmark'])],
+            panels=[wr.BarPlot(title='Validation macro-F1: zero-shot vs FP16 baseline (batch 4)',
+                               metrics=['macro_f1'], orientation='h')]),
+        wr.PanelGrid(
+            runsets=[runset(wr, 'LoRA fine-tune', ['lora-finetune'])],
+            panels=[
+                wr.ScalarChart(title='Merged FP16 validation macro-F1 (batch 1)',
+                               metric='merged_macro_f1'),
+                wr.LinePlot(title='LoRA training loss', x='train/step', y=['train/loss']),
+                wr.LinePlot(title='LoRA validation macro-F1 by epoch', x='epoch',
+                            y=['validation/macro_f1']),
+            ]),
+        wr.H2(text='Where the baseline spends its time'),
+        wr.PanelGrid(
+            runsets=[runset(wr, 'Stage profile', PROFILE_JOB_TYPES)],
+            panels=[
+                wr.BarPlot(title='Baseline stage time per batch (ms)',
+                           metrics=[f'stage_ms/{s}' for s in STAGES], orientation='h'),
+                wr.BarPlot(title='Baseline stage share of batch time',
+                           metrics=[f'stage_fraction/{s}' for s in STAGES], orientation='h'),
+            ]),
+        wr.H2(text='Baseline versus each variant'),
+        wr.PanelGrid(
+            runsets=[paired],
+            panels=[
+                wr.BarPlot(title=f'{m}: baseline vs 1,024 px',
+                           metrics=[f'baseline/{m}', f'image1024/{m}'], orientation='h')
+                for m in PAIRED_METRICS
+            ] + [
+                wr.BarPlot(title='Stage time per batch (ms): baseline vs 1,024 px',
+                           metrics=[f'{v}/stage_ms/{s}' for s in STAGES
+                                    for v in ('baseline', 'image1024')], orientation='h'),
+                wr.ScalarChart(title='Speedup (x)', metric='speedup'),
+                wr.ScalarChart(title='Macro-F1 change', metric='macro_f1_change'),
+            ]),
+        wr.H2(text='All optimization runs'),
+        wr.PanelGrid(runsets=[runset(wr, 'Variants', VARIANT_JOB_TYPES)],
+                     panels=[wr.RunComparer(diff_only='split')]),
+    ]
+    return blocks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--save', action='store_true', help='create or update the report in W&B')
+    parser.add_argument('--report-url', help='existing report to replace')
+    args = parser.parse_args()
+    import wandb_workspaces.reports.v2 as wr
+    blocks = build(wr)
+    if args.report_url:
+        report = wr.Report.from_url(args.report_url)
+        report.blocks = blocks
+    else:
+        report = wr.Report(entity=ENTITY, project=PROJECT, title=TITLE, width='fixed',
+                           description='Baseline, profile and optimization comparisons', blocks=blocks)
+    if not args.save:
+        for block in blocks:
+            print(type(block).__name__, getattr(block, 'text', '')[:70])
+        return
+    report.save()
+    print(report.url)
+
+
+if __name__ == '__main__':
+    main()
