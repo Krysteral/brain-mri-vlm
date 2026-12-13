@@ -20,6 +20,7 @@ SLUGS = {
     'step8': 'image-size',
     'step9': 'label-scoring',
     'step10': 'quantization',
+    'step11': 'resnet18',
     'step12': 'combined',
 }
 
@@ -43,6 +44,7 @@ TITLES = {
     ('step9', 'run'): 'Compare generated answers with label scoring at 1,024 px',
     ('step9', 'evidence'): 'Verify the label-scoring timings and predictions',
     ('step10', 'run'): 'Compare merged FP16, INT8 and NF4 weights',
+    ('step11', 'run'): 'Fine-tune ResNet-18 for the accuracy reference',
     ('step12', 'run'): 'Measure the combined image-size and label-scoring speedup',
 }
 
