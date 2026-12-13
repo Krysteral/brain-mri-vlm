@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/insomnia001/depts/edu/users/ct3013/envs/smolmri/bin/python",
+    "-u",
+    "-m",
+    "mri_vlm.inference.stage_profiler",
+    "--mode",
+    "stages",
+    "--config",
+    "/insomnia001/depts/edu/users/tg3049/brain-mri-vlm/experiments/09-label-scoring/runs/14392295/configs/label_scoring-stages.json",
+    "--source",
+    "/insomnia001/depts/edu/users/ct3013/cache/kaggle/datasets/masoudnickparvar/brain-tumor-mri-dataset/versions/2",
+    "--checkpoint",
+    "/insomnia001/depts/edu/users/tg3049/brain-mri-vlm/checkpoints/lora-finetune/13927137/merged-fp16",
+    "--prepared",
+    "/insomnia001/depts/edu/users/tg3049/brain-mri-vlm/data/prepared-v3-conservative-patients",
+    "--output",
+    "/insomnia001/depts/edu/users/tg3049/brain-mri-vlm/experiments/09-label-scoring/runs/14392295/label_scoring-stages"
+  ],
+  "name": "label_scoring-stages"
+}

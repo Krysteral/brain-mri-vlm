@@ -1,0 +1,76 @@
+{
+  "base_commit": "0d39e115293abf8b83ac2e7e4b8458316128d3c1",
+  "comparison": {
+    "faster": true,
+    "interpretation": "preliminary improvement within validation gate",
+    "latency_reduction_fraction": 0.15402695826840718,
+    "macro_f1_change": 0.0,
+    "peak_allocated_reduction_fraction": 1.1411041894726637e-05,
+    "preliminary_success": true,
+    "quality_gate_passed": true,
+    "reference_macro_f1": 0.8562927506627541,
+    "speedup": 1.1820707642800705,
+    "validation_floor": 0.8362927506627541
+  },
+  "config": {
+    "baseline_config": "experiments/06-baseline-benchmark/config.json",
+    "batch_size": 4,
+    "image_size_run": "experiments/08-image-size/runs/13935433",
+    "label_token_ids": {
+      "glioma": 45804,
+      "meningioma": 21290,
+      "notumor": 441,
+      "pituitary": 29961
+    },
+    "measured_batches": 50,
+    "processor_longest_edge": 1024,
+    "quality_max_invalid_count": 0,
+    "quality_max_macro_f1_drop": 0.02,
+    "reference_run": "experiments/06-baseline-benchmark/runs/13932242",
+    "scope": "One isolated decode change at the selected 1,024 px budget: greedy generation versus first-token label scoring from the prefill logits. Complete timing/validation and stage diagnostics, retaining failed quality gates. No final-test inference.",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "stage": "step9",
+    "stage_batches_per_trial": 10,
+    "timing_design": "One physical A6000 allocation, four CPU threads, fresh process per setting/seed, alternating order. Same frozen balanced validation workload and Step 6 timing boundary.",
+    "trial_orders": [
+      [
+        "generate",
+        "label_scoring"
+      ],
+      [
+        "label_scoring",
+        "generate"
+      ],
+      [
+        "generate",
+        "label_scoring"
+      ]
+    ],
+    "wandb_entity": "coms6998-team32-fall2026",
+    "wandb_project": "brain-mri-vlm",
+    "warmup_batches": 10
+  },
+  "finished_utc": "2026-12-13T08:07:54.179445+00:00",
+  "started_utc": "2026-12-13T07:57:29.301374+00:00",
+  "status": "passed",
+  "test_set_inference": false,
+  "validation_manifest_sha256": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9",
+  "wandb_run_id": "pa9jx7cq",
+  "wandb_url": "https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/pa9jx7cq",
+  "worker_order": [
+    "generate-seed42",
+    "label_scoring-seed42",
+    "label_scoring-seed43",
+    "generate-seed43",
+    "generate-seed44",
+    "label_scoring-seed44",
+    "generate-quality",
+    "label_scoring-quality",
+    "generate-stages",
+    "label_scoring-stages"
+  ]
+}

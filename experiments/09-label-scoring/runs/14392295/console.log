@@ -1,0 +1,88 @@
+Job: 14392295
+Host: ins092
+Started UTC: 2026-12-13T07:56:31Z
+No broken requirements found.
+{
+  "python": "3.11.18",
+  "packages": {
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1+cu126",
+    "transformers": "4.57.1",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.48.2",
+    "Pillow": "13.0.0",
+    "ImageHash": "4.3.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "wandb": "0.31.0"
+  },
+  "torch_cuda_build": "12.6",
+  "cuda_available": true
+}
+{"device": 0, "name": "NVIDIA RTX A6000", "compute_capability": [8, 6], "total_memory_bytes": 50897289216}
+FP16 CUDA smoke check passed. Model, merge and quantization checks remain.
+Verified 1000/7200 source images
+Verified 2000/7200 source images
+Verified 3000/7200 source images
+Verified 4000/7200 source images
+Verified 5000/7200 source images
+Verified 6000/7200 source images
+Verified 7000/7200 source images
+PASS: frozen manifests and all 7200 source images verified
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /insomnia001/home/tg3049/.netrc.
+wandb: Currently logged in as: tg3049 (coms6998-team32-fall2026) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /insomnia001/depts/edu/users/tg3049/brain-mri-vlm/wandb/wandb/run-20261213_025731-pa9jx7cq
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Compare generated answers with label scoring at 1,024 px · 14392295
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/pa9jx7cq
+Starting generate-seed42
+Finished generate-seed42
+Starting label_scoring-seed42
+Finished label_scoring-seed42
+Starting label_scoring-seed43
+Finished label_scoring-seed43
+Starting generate-seed43
+Finished generate-seed43
+Starting generate-seed44
+Finished generate-seed44
+Starting label_scoring-seed44
+Finished label_scoring-seed44
+Starting generate-quality
+Finished generate-quality
+Starting label_scoring-quality
+Finished label_scoring-quality
+Starting generate-stages
+Finished generate-stages
+Starting label_scoring-stages
+Finished label_scoring-stages
+wandb: updating run metadata
+wandb: uploading summary, console lines 19-19
+wandb: 
+wandb: Run history:
+wandb:       mean_batch_ms █▁▃▇█▁
+wandb:                seed ▁▁▅▅██
+wandb: throughput_images_s ▁█▅▂▁█
+wandb: 
+wandb: Run summary:
+wandb:             generate/accuracy 0.85665
+wandb:        generate/invalid_count 0
+wandb:             generate/macro_f1 0.85906
+wandb:        generate/mean_batch_ms 592.10867
+wandb:         generate/p50_batch_ms 590.0305
+wandb:         generate/p95_batch_ms 604.3183
+wandb: generate/peak_allocated_bytes 1615277568
+wandb:  generate/peak_reserved_bytes 1835008000
+wandb:        generate/recall/glioma 0.8453
+wandb:    generate/recall/meningioma 0.77707
+wandb:                           +40 ...
+wandb: 
+wandb: 🚀 View run Compare generated answers with label scoring at 1,024 px · 14392295 at: https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/pa9jx7cq
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm
+wandb: Synced 5 W&B file(s), 0 media file(s), 187 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/wandb/run-20261213_025731-pa9jx7cq/logs
+PASS: matched experiment completed; quality gate: True
+PASS: paired decode experiment verified; quality gate: True ; labels matching generate: 579 / 579
+Finished UTC: 2026-12-13T08:07:58Z

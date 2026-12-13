@@ -1,0 +1,4 @@
+JobIDRaw|JobName|Partition|State|ExitCode|Elapsed|Start|End|NodeList|AllocCPUS|ReqMem|AllocTRES|MaxRSS
+14392295|mri-label-scoring|short|COMPLETED|0:0|00:11:37|2026-12-13T02:56:21|2026-12-13T03:07:58|ins092|4|16G|billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|
+14392295.batch|batch||COMPLETED|0:0|00:11:37|2026-12-13T02:56:21|2026-12-13T03:07:58|ins092|4||cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|1926472K
+14392295.extern|extern||COMPLETED|0:0|00:11:37|2026-12-13T02:56:21|2026-12-13T03:07:58|ins092|4||billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|

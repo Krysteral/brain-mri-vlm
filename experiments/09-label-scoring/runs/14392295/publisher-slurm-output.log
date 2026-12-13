@@ -1,0 +1,38 @@
+wandb: \ 1 of 215 files downloaded...wandb: | 46 of 215 files downloaded...wandb: / 140 of 215 files downloaded...wandb:   215 of 215 files downloaded.  
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /insomnia001/home/tg3049/.netrc.
+wandb: Currently logged in as: tg3049 (coms6998-team32-fall2026) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /insomnia001/depts/edu/users/tg3049/brain-mri-vlm/wandb/wandb/run-20261213_030937-w8kzisoa
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run Verify the label-scoring timings and predictions · 14392295
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/w8kzisoa
+wandb: Adding directory to artifact (/insomnia001/depts/edu/users/tg3049/brain-mri-vlm/experiments/09-label-scoring/runs/14392295)... Done. 0.3s
+wandb: updating run metadata
+wandb: uploading summary, console lines 0-0
+wandb: 
+wandb: Run summary:
+wandb:             generate/accuracy 0.85665
+wandb:        generate/invalid_count 0
+wandb:             generate/macro_f1 0.85906
+wandb:        generate/mean_batch_ms 592.10867
+wandb:         generate/p50_batch_ms 590.0305
+wandb:         generate/p95_batch_ms 604.3183
+wandb: generate/peak_allocated_bytes 1615277568
+wandb:  generate/peak_reserved_bytes 1835008000
+wandb:        generate/recall/glioma 0.8453
+wandb:    generate/recall/meningioma 0.77707
+wandb:                           +36 ...
+wandb: 
+wandb: 🚀 View run Verify the label-scoring timings and predictions · 14392295 at: https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/w8kzisoa
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm
+wandb: Synced 5 W&B file(s), 0 media file(s), 193 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/wandb/run-20261213_030937-w8kzisoa/logs
+{
+  "wandb_run_id": "w8kzisoa",
+  "wandb_url": "https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/w8kzisoa",
+  "artifact_name": "label-scoring-14392295-archive:v0",
+  "artifact_digest": "1e46401fcb7739b8970b8511ca27ea42",
+  "benchmark_run_url": "https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/runs/pa9jx7cq"
+}
+PASS: Step 9 W&B results, downloaded evidence, and complete checkpoint verified

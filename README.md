@@ -138,6 +138,8 @@ MRI_RUN_DIR=experiments/03-precision-check/runs/<job-id> \
 | Batch sweep and FP16 baseline | `experiments/06-baseline-benchmark/run.sbatch` | `mri_vlm.experiments.baseline_benchmark.run` |
 | Stage profiling | `experiments/07-stage-profile/run.sbatch` | `mri_vlm.experiments.stage_profile.run` |
 | Image-size comparison | `experiments/08-image-size/run.sbatch` | `mri_vlm.experiments.image_size.run` |
+| Decode: generate vs label scoring (1,024 px) | `experiments/09-label-scoring/run.sbatch` | `mri_vlm.experiments.label_scoring.run` |
+| Clean-room install from the pins | `experiments/00-fresh-install/run.sbatch` | (shell checks, then `mri_vlm.inference.evaluate`) |
 
 Commit your changes before submitting. Every launcher copies the tracked files (`git ls-files`) into the run folder, and each publisher checks that copy against the commit.
 

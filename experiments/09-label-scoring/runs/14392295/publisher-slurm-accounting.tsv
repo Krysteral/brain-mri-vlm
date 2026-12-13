@@ -1,0 +1,2 @@
+JobIDRaw|JobName|Partition|AllocCPUS|AllocTRES|ReqMem|NodeList|Start|End|Elapsed|State|ExitCode
+14392529|mri-label-scoring-publish|short|2|billing=2,cpu=2,mem=2G,node=1|2G|ins052|2026-12-13T03:09:15|2026-12-13T03:09:45|00:00:30|COMPLETED|0:0

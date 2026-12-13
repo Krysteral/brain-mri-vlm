@@ -1,0 +1,2 @@
+index, uuid, name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.current.memory [MHz]
+0, GPU-7b21d7cd-0c17-7f2c-0238-853a6a05b9be, NVIDIA RTX A6000, 575.57.08, 49140 MiB, 5 MiB, 0 %, 33, 21.38 W, 210 MHz, 405 MHz
