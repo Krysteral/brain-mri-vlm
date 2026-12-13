@@ -1,0 +1,4 @@
+JobIDRaw|JobName|Partition|State|ExitCode|Elapsed|Start|End|NodeList|AllocCPUS|ReqMem|AllocTRES|MaxRSS
+14397904|mri-quantization|short|COMPLETED|0:0|00:45:40|2026-12-13T16:07:58|2026-12-13T16:53:38|ins092|4|16G|billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|
+14397904.batch|batch||COMPLETED|0:0|00:45:40|2026-12-13T16:07:58|2026-12-13T16:53:38|ins092|4||cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|2602568K
+14397904.extern|extern||COMPLETED|0:0|00:45:40|2026-12-13T16:07:58|2026-12-13T16:53:38|ins092|4||billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|

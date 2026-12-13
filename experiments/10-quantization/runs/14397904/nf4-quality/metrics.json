@@ -1,0 +1,78 @@
+{
+  "accuracy": 0.6666666666666666,
+  "confusion_matrix": {
+    "columns": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary",
+      "INVALID"
+    ],
+    "counts": [
+      [
+        151,
+        28,
+        2,
+        0,
+        0
+      ],
+      [
+        31,
+        119,
+        7,
+        0,
+        0
+      ],
+      [
+        3,
+        7,
+        111,
+        0,
+        0
+      ],
+      [
+        53,
+        51,
+        11,
+        5,
+        0
+      ]
+    ],
+    "rows": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+    ]
+  },
+  "invalid_count": 0,
+  "invalid_rate": 0.0,
+  "macro_f1": 0.5847936669096626,
+  "n": 579,
+  "per_class": {
+    "glioma": {
+      "f1": 0.720763723150358,
+      "precision": 0.634453781512605,
+      "recall": 0.8342541436464088,
+      "support": 181
+    },
+    "meningioma": {
+      "f1": 0.6574585635359116,
+      "precision": 0.5804878048780487,
+      "recall": 0.7579617834394905,
+      "support": 157
+    },
+    "notumor": {
+      "f1": 0.8809523809523809,
+      "precision": 0.8473282442748091,
+      "recall": 0.9173553719008265,
+      "support": 121
+    },
+    "pituitary": {
+      "f1": 0.08,
+      "precision": 1.0,
+      "recall": 0.041666666666666664,
+      "support": 120
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "batch_size": 4,
+  "images": 200,
+  "mean_amortized_image_ms": 102.55900681,
+  "mean_batch_ms": 410.23602724,
+  "measurements": 50,
+  "p50_amortized_image_ms": 102.442359625,
+  "p50_batch_ms": 409.7694385,
+  "p95_amortized_image_ms": 104.8674714,
+  "p95_batch_ms": 419.4698856,
+  "peak_allocated_bytes": 1615259136,
+  "peak_reserved_bytes": 1769996288,
+  "throughput_images_s": 9.750484439193059,
+  "trial_mean_batch_ms_std": 0.0,
+  "trials": [
+    {
+      "mean_batch_ms": 410.23602724,
+      "samples": 50,
+      "throughput_images_s": 9.750484439193059,
+      "trial": 0
+    }
+  ]
+}

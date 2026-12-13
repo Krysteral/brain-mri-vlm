@@ -1,0 +1,524 @@
+{
+  "comparisons": {
+    "int8": {
+      "faster": false,
+      "interpretation": "quality gate failed; measured performance is not an accepted optimization",
+      "latency_reduction_fraction": -0.3248051035018764,
+      "macro_f1_change": -0.04209017964382389,
+      "peak_allocated_reduction_fraction": -0.05460277420991777,
+      "preliminary_success": false,
+      "quality_gate_passed": false,
+      "reference_macro_f1": 0.8562927506627541,
+      "speedup": 0.7548280100647904,
+      "speedup_by_seed": [
+        0.7614418940314859,
+        0.7534512001610595,
+        0.7496584276173897
+      ],
+      "validation_floor": 0.8362927506627541
+    },
+    "nf4": {
+      "faster": false,
+      "interpretation": "quality gate failed; measured performance is not an accepted optimization",
+      "latency_reduction_fraction": -0.038136311280376534,
+      "macro_f1_change": -0.2714990837530915,
+      "peak_allocated_reduction_fraction": 0.21125251040968618,
+      "preliminary_success": false,
+      "quality_gate_passed": false,
+      "reference_macro_f1": 0.8562927506627541,
+      "speedup": 0.9632646398493263,
+      "speedup_by_seed": [
+        0.9620193981898523,
+        0.9527459502093565,
+        0.975107131753886
+      ],
+      "validation_floor": 0.8362927506627541
+    }
+  },
+  "gpu_uuid": "7b21d7cd-0c17-7f2c-0238-853a6a05b9be",
+  "hostname": "ins092",
+  "quality": {
+    "baseline": {
+      "accuracy": 0.853195164075993,
+      "confusion_matrix": {
+        "columns": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary",
+          "INVALID"
+        ],
+        "counts": [
+          [
+            155,
+            20,
+            0,
+            6,
+            0
+          ],
+          [
+            19,
+            120,
+            3,
+            15,
+            0
+          ],
+          [
+            3,
+            2,
+            116,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            8,
+            103,
+            0
+          ]
+        ],
+        "rows": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary"
+        ]
+      },
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8562927506627541,
+      "n": 579,
+      "per_class": {
+        "glioma": {
+          "f1": 0.8611111111111112,
+          "precision": 0.8659217877094972,
+          "recall": 0.856353591160221,
+          "support": 181
+        },
+        "meningioma": {
+          "f1": 0.7843137254901961,
+          "precision": 0.8053691275167785,
+          "recall": 0.7643312101910829,
+          "support": 157
+        },
+        "notumor": {
+          "f1": 0.935483870967742,
+          "precision": 0.9133858267716536,
+          "recall": 0.9586776859504132,
+          "support": 121
+        },
+        "pituitary": {
+          "f1": 0.8442622950819673,
+          "precision": 0.8306451612903226,
+          "recall": 0.8583333333333333,
+          "support": 120
+        }
+      }
+    },
+    "int8": {
+      "accuracy": 0.8134715025906736,
+      "confusion_matrix": {
+        "columns": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary",
+          "INVALID"
+        ],
+        "counts": [
+          [
+            164,
+            14,
+            0,
+            3,
+            0
+          ],
+          [
+            31,
+            105,
+            4,
+            17,
+            0
+          ],
+          [
+            4,
+            7,
+            110,
+            0,
+            0
+          ],
+          [
+            7,
+            14,
+            7,
+            92,
+            0
+          ]
+        ],
+        "rows": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary"
+        ]
+      },
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.8142025710189302,
+      "n": 579,
+      "per_class": {
+        "glioma": {
+          "f1": 0.8475452196382429,
+          "precision": 0.7961165048543689,
+          "recall": 0.9060773480662984,
+          "support": 181
+        },
+        "meningioma": {
+          "f1": 0.707070707070707,
+          "precision": 0.75,
+          "recall": 0.6687898089171974,
+          "support": 157
+        },
+        "notumor": {
+          "f1": 0.9090909090909091,
+          "precision": 0.9090909090909091,
+          "recall": 0.9090909090909091,
+          "support": 121
+        },
+        "pituitary": {
+          "f1": 0.793103448275862,
+          "precision": 0.8214285714285714,
+          "recall": 0.7666666666666667,
+          "support": 120
+        }
+      }
+    },
+    "nf4": {
+      "accuracy": 0.6666666666666666,
+      "confusion_matrix": {
+        "columns": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary",
+          "INVALID"
+        ],
+        "counts": [
+          [
+            151,
+            28,
+            2,
+            0,
+            0
+          ],
+          [
+            31,
+            119,
+            7,
+            0,
+            0
+          ],
+          [
+            3,
+            7,
+            111,
+            0,
+            0
+          ],
+          [
+            53,
+            51,
+            11,
+            5,
+            0
+          ]
+        ],
+        "rows": [
+          "glioma",
+          "meningioma",
+          "notumor",
+          "pituitary"
+        ]
+      },
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "macro_f1": 0.5847936669096626,
+      "n": 579,
+      "per_class": {
+        "glioma": {
+          "f1": 0.720763723150358,
+          "precision": 0.634453781512605,
+          "recall": 0.8342541436464088,
+          "support": 181
+        },
+        "meningioma": {
+          "f1": 0.6574585635359115,
+          "precision": 0.5804878048780487,
+          "recall": 0.7579617834394905,
+          "support": 157
+        },
+        "notumor": {
+          "f1": 0.8809523809523809,
+          "precision": 0.8473282442748091,
+          "recall": 0.9173553719008265,
+          "support": 121
+        },
+        "pituitary": {
+          "f1": 0.07999999999999999,
+          "precision": 1.0,
+          "recall": 0.041666666666666664,
+          "support": 120
+        }
+      }
+    }
+  },
+  "slurm_job_id": "14397904",
+  "stage": "step10",
+  "stages": {
+    "baseline": {
+      "dominant_stage": "preprocessing",
+      "mean_batch_ms": 1795.8231476666667,
+      "measurements": 30,
+      "peak_allocated_bytes": 2980485632,
+      "peak_reserved_bytes": 3487563776,
+      "stages": {
+        "decode": {
+          "fraction": 0.038609385853736154,
+          "mean_ms": 69.33562883333333,
+          "p50_ms": 69.719009,
+          "p95_ms": 72.56301365
+        },
+        "other": {
+          "fraction": 0.002773583211579062,
+          "mean_ms": 4.980864933333334,
+          "p50_ms": 4.9331495,
+          "p95_ms": 5.64527705
+        },
+        "prefill": {
+          "fraction": 0.04198811957883434,
+          "mean_ms": 75.40323706666666,
+          "p50_ms": 74.853921,
+          "p95_ms": 75.45029705
+        },
+        "preprocessing": {
+          "fraction": 0.7290984219323394,
+          "mean_ms": 1309.3318230333334,
+          "p50_ms": 1310.712298,
+          "p95_ms": 1343.1673503499999
+        },
+        "transfer": {
+          "fraction": 0.04869623177925837,
+          "mean_ms": 87.44982023333334,
+          "p50_ms": 90.8149295,
+          "p95_ms": 94.53224
+        },
+        "vision": {
+          "fraction": 0.13883425764425258,
+          "mean_ms": 249.32177356666668,
+          "p50_ms": 249.77756,
+          "p95_ms": 251.00874905
+        }
+      }
+    },
+    "int8": {
+      "dominant_stage": "preprocessing",
+      "mean_batch_ms": 2363.6643609000002,
+      "measurements": 30,
+      "peak_allocated_bytes": 3143228416,
+      "peak_reserved_bytes": 3737124864,
+      "stages": {
+        "decode": {
+          "fraction": 0.11389340413691217,
+          "mean_ms": 269.2057803,
+          "p50_ms": 267.564915,
+          "p95_ms": 278.388683
+        },
+        "other": {
+          "fraction": 0.0021953508230010224,
+          "mean_ms": 5.1890725,
+          "p50_ms": 5.085518499999999,
+          "p95_ms": 5.718942449999999
+        },
+        "prefill": {
+          "fraction": 0.07325809690427776,
+          "mean_ms": 173.1575528,
+          "p50_ms": 172.35376300000001,
+          "p95_ms": 174.2224955
+        },
+        "preprocessing": {
+          "fraction": 0.5488946365066802,
+          "mean_ms": 1297.4026902,
+          "p50_ms": 1300.9947815,
+          "p95_ms": 1327.2685840999998
+        },
+        "transfer": {
+          "fraction": 0.02847786564517557,
+          "mean_ms": 67.3121161,
+          "p50_ms": 66.485758,
+          "p95_ms": 71.7995351
+        },
+        "vision": {
+          "fraction": 0.23328064598395323,
+          "mean_ms": 551.397149,
+          "p50_ms": 552.5847544999999,
+          "p95_ms": 554.6808015500001
+        }
+      }
+    },
+    "nf4": {
+      "dominant_stage": "preprocessing",
+      "mean_batch_ms": 1928.5872022666667,
+      "measurements": 30,
+      "peak_allocated_bytes": 2350850560,
+      "peak_reserved_bytes": 2917138432,
+      "stages": {
+        "decode": {
+          "fraction": 0.0897075635280217,
+          "mean_ms": 173.00885896666665,
+          "p50_ms": 167.890888,
+          "p95_ms": 188.86872695
+        },
+        "other": {
+          "fraction": 0.0026206893803193184,
+          "mean_ms": 5.054228,
+          "p50_ms": 4.911158,
+          "p95_ms": 5.689186950000001
+        },
+        "prefill": {
+          "fraction": 0.04075388920671628,
+          "mean_ms": 78.59742916666667,
+          "p50_ms": 78.072779,
+          "p95_ms": 79.2301275
+        },
+        "preprocessing": {
+          "fraction": 0.6956643230114221,
+          "mean_ms": 1341.6493104333333,
+          "p50_ms": 1338.511726,
+          "p95_ms": 1398.325838
+        },
+        "transfer": {
+          "fraction": 0.04193455297481407,
+          "mean_ms": 80.8744422,
+          "p50_ms": 81.86137550000001,
+          "p95_ms": 84.93647394999999
+        },
+        "vision": {
+          "fraction": 0.12931898189870644,
+          "mean_ms": 249.4029335,
+          "p50_ms": 249.81739299999998,
+          "p95_ms": 250.83806
+        }
+      }
+    }
+  },
+  "status": "passed",
+  "test_set_inference": false,
+  "timing": {
+    "baseline": {
+      "batch_size": 4,
+      "images": 600,
+      "mean_amortized_image_ms": 458.60692013666664,
+      "mean_batch_ms": 1834.4276805466666,
+      "measurements": 150,
+      "p50_amortized_image_ms": 456.030624875,
+      "p50_batch_ms": 1824.1224995,
+      "p95_amortized_image_ms": 484.2581107375,
+      "p95_batch_ms": 1937.03244295,
+      "peak_allocated_bytes": 2980485632,
+      "peak_reserved_bytes": 3487563776,
+      "throughput_images_s": 2.180516595131177,
+      "trial_mean_batch_ms_std": 18.765781277129012,
+      "trials": [
+        {
+          "mean_batch_ms": 1845.8586412,
+          "samples": 50,
+          "throughput_images_s": 2.16701317788863,
+          "trial": 0
+        },
+        {
+          "mean_batch_ms": 1812.76997952,
+          "samples": 50,
+          "throughput_images_s": 2.206567874132135,
+          "trial": 1
+        },
+        {
+          "mean_batch_ms": 1844.65442092,
+          "samples": 50,
+          "throughput_images_s": 2.168427839185752,
+          "trial": 2
+        }
+      ]
+    },
+    "int8": {
+      "batch_size": 4,
+      "images": 600,
+      "mean_amortized_image_ms": 607.5647882983334,
+      "mean_batch_ms": 2430.2591531933335,
+      "measurements": 150,
+      "p50_amortized_image_ms": 606.394124125,
+      "p50_batch_ms": 2425.5764965,
+      "p95_amortized_image_ms": 629.5663158625,
+      "p95_batch_ms": 2518.26526345,
+      "peak_allocated_bytes": 3143228416,
+      "peak_reserved_bytes": 3737124864,
+      "throughput_images_s": 1.6459150024161187,
+      "trial_mean_batch_ms_std": 27.857228177490143,
+      "trials": [
+        {
+          "mean_batch_ms": 2424.16217924,
+          "samples": 50,
+          "throughput_images_s": 1.6500546185627076,
+          "trial": 0
+        },
+        {
+          "mean_batch_ms": 2405.9553945,
+          "samples": 50,
+          "throughput_images_s": 1.6625412130016943,
+          "trial": 1
+        },
+        {
+          "mean_batch_ms": 2460.65988584,
+          "samples": 50,
+          "throughput_images_s": 1.6255802043257648,
+          "trial": 2
+        }
+      ]
+    },
+    "nf4": {
+      "batch_size": 4,
+      "images": 600,
+      "mean_amortized_image_ms": 476.09649639833333,
+      "mean_batch_ms": 1904.3859855933333,
+      "measurements": 150,
+      "p50_amortized_image_ms": 476.02184662499997,
+      "p50_batch_ms": 1904.0873864999999,
+      "p95_amortized_image_ms": 491.70035444999996,
+      "p95_batch_ms": 1966.8014177999999,
+      "peak_allocated_bytes": 2350850560,
+      "peak_reserved_bytes": 2917138432,
+      "throughput_images_s": 2.1004145326945127,
+      "trial_mean_batch_ms_std": 13.574655401173139,
+      "trials": [
+        {
+          "mean_batch_ms": 1918.73328612,
+          "samples": 50,
+          "throughput_images_s": 2.084708713261899,
+          "trial": 0
+        },
+        {
+          "mean_batch_ms": 1902.679281,
+          "samples": 50,
+          "throughput_images_s": 2.1022986059414603,
+          "trial": 1
+        },
+        {
+          "mean_batch_ms": 1891.74538966,
+          "samples": 50,
+          "throughput_images_s": 2.1144494506836953,
+          "trial": 2
+        }
+      ]
+    }
+  }
+}

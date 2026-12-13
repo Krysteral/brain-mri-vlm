@@ -1,0 +1,45 @@
+{
+  "dominant_stage": "preprocessing",
+  "mean_batch_ms": 416.50911916666666,
+  "measurements": 30,
+  "peak_allocated_bytes": 1615259136,
+  "peak_reserved_bytes": 1769996288,
+  "stages": {
+    "decode": {
+      "fraction": 0.0,
+      "mean_ms": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "other": {
+      "fraction": 0.0017184174376910358,
+      "mean_ms": 0.7157365333333333,
+      "p50_ms": 0.716636,
+      "p95_ms": 0.72543745
+    },
+    "prefill": {
+      "fraction": 0.06701963658286687,
+      "mean_ms": 27.9142898,
+      "p50_ms": 27.887907,
+      "p95_ms": 28.24231855
+    },
+    "preprocessing": {
+      "fraction": 0.730933038975099,
+      "mean_ms": 304.44027623333335,
+      "p50_ms": 302.5079965,
+      "p95_ms": 313.4904209
+    },
+    "transfer": {
+      "fraction": 0.02475112626735746,
+      "mean_ms": 10.3090698,
+      "p50_ms": 10.620569,
+      "p95_ms": 11.232740900000001
+    },
+    "vision": {
+      "fraction": 0.17557778073698557,
+      "mean_ms": 73.12974679999999,
+      "p50_ms": 72.8693435,
+      "p95_ms": 73.94063255
+    }
+  }
+}

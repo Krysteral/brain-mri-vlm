@@ -1,0 +1,10 @@
+{
+  "all_parameters_cuda0": true,
+  "all_parameters_fp16": true,
+  "model_class": "Idefics3ForConditionalGeneration",
+  "parameters": 507482304,
+  "quantization_config": null,
+  "quantized_modules": {},
+  "remaining_lora_modules": 0,
+  "weight_precision": "fp16"
+}

@@ -1,0 +1,62 @@
+{
+  "config": {
+    "batch_size": 4,
+    "measured_batches": 50,
+    "quality_max_invalid_count": 0,
+    "quality_max_macro_f1_drop": 0.02,
+    "scope": "Merged LoRA at 2048 px, greedy generation. Change only weight precision. Validation only.",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "stage": "step10",
+    "stage_batches_per_trial": 10,
+    "trial_orders": [
+      [
+        "baseline",
+        "int8",
+        "nf4"
+      ],
+      [
+        "int8",
+        "nf4",
+        "baseline"
+      ],
+      [
+        "nf4",
+        "baseline",
+        "int8"
+      ]
+    ],
+    "variants": [
+      "baseline",
+      "int8",
+      "nf4"
+    ],
+    "warmup_batches": 10
+  },
+  "finished_utc": "2026-12-13T21:53:36.711480+00:00",
+  "slurm_job_id": "14397904",
+  "started_utc": "2026-12-13T21:08:52.106824+00:00",
+  "status": "passed",
+  "test_set_inference": false,
+  "validation_manifest_sha256": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9",
+  "worker_order": [
+    "baseline-seed42",
+    "int8-seed42",
+    "nf4-seed42",
+    "int8-seed43",
+    "nf4-seed43",
+    "baseline-seed43",
+    "nf4-seed44",
+    "baseline-seed44",
+    "int8-seed44",
+    "baseline-quality",
+    "int8-quality",
+    "nf4-quality",
+    "baseline-stages",
+    "int8-stages",
+    "nf4-stages"
+  ]
+}

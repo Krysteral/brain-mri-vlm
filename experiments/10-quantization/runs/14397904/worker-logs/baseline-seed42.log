@@ -1,0 +1,9 @@
+baseline B=4 trial=0 warmup 1/10: 4558.09 ms
+baseline B=4 trial=0 warmup 10/10: 1867.21 ms
+baseline B=4 trial=0 measured 1/50: 1972.21 ms
+baseline B=4 trial=0 measured 11/50: 1940.65 ms
+baseline B=4 trial=0 measured 21/50: 1836.19 ms
+baseline B=4 trial=0 measured 31/50: 1824.56 ms
+baseline B=4 trial=0 measured 41/50: 1773.04 ms
+baseline B=4 trial=0 measured 50/50: 1833.00 ms
+PASS: baseline batch 4

@@ -1,0 +1,62 @@
+{
+  "config": {
+    "batch_size": 4,
+    "measured_batches": 50,
+    "quality_max_invalid_count": 0,
+    "quality_max_macro_f1_drop": 0.02,
+    "scope": "Merged FP16. Compare 2048 px generation, 1024 px generation and 1024 px label scoring on one GPU. Validation only.",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "stage": "step12",
+    "stage_batches_per_trial": 10,
+    "trial_orders": [
+      [
+        "baseline",
+        "image1024",
+        "combined"
+      ],
+      [
+        "image1024",
+        "combined",
+        "baseline"
+      ],
+      [
+        "combined",
+        "baseline",
+        "image1024"
+      ]
+    ],
+    "variants": [
+      "baseline",
+      "image1024",
+      "combined"
+    ],
+    "warmup_batches": 10
+  },
+  "finished_utc": "2026-12-13T21:41:01.330380+00:00",
+  "slurm_job_id": "14397905",
+  "started_utc": "2026-12-13T21:23:59.227291+00:00",
+  "status": "passed",
+  "test_set_inference": false,
+  "validation_manifest_sha256": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9",
+  "worker_order": [
+    "baseline-seed42",
+    "image1024-seed42",
+    "combined-seed42",
+    "image1024-seed43",
+    "combined-seed43",
+    "baseline-seed43",
+    "combined-seed44",
+    "baseline-seed44",
+    "image1024-seed44",
+    "baseline-quality",
+    "image1024-quality",
+    "combined-quality",
+    "baseline-stages",
+    "image1024-stages",
+    "combined-stages"
+  ]
+}
