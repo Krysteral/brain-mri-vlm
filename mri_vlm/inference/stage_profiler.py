@@ -17,6 +17,7 @@ import traceback
 from mri_vlm import naming
 from mri_vlm.common import PREPARED, read_csv, REPO
 from mri_vlm.inference.benchmark import load_images, cpu_inputs, telemetry, configure_processor, check_decode
+from mri_vlm.inference.merged import load_merged
 from mri_vlm.inference.label_scoring import generation_position_ids, pick_labels
 from mri_vlm.inference.evaluate import parse_prediction, runtime_snapshot, write_json
 from mri_vlm.inference.stage_timing import stage_times, summarize_stages, trace_summary, nvidia_uuid
@@ -123,7 +124,7 @@ def infer(model,processor,cfg,rows,source,prompt,recorder):
 
 def main():
     import torch
-    from transformers import AutoProcessor,AutoModelForImageTextToText
+    from transformers import AutoProcessor
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode',choices=['stages','traces'],required=True)
     parser.add_argument('--config',type=Path,default=REPO/naming.config_path('step7'))
@@ -159,19 +160,14 @@ def main():
         processor.tokenizer.padding_side=baseline['padding_side']
         configure_processor(processor,baseline)
         check_decode(processor,baseline)
-        model=AutoModelForImageTextToText.from_pretrained(args.checkpoint,local_files_only=True,
-            dtype=torch.float16,attn_implementation=baseline['attention'],use_safetensors=True).to('cuda').eval()
-        if any(p.dtype!=torch.float16 or str(p.device)!='cuda:0' for p in model.parameters()):
-            raise ValueError('Expected plain FP16 CUDA checkpoint')
-        if any(hasattr(m,'lora_A') or type(m).__name__ in ('Linear4bit','Linear8bitLt') for m in model.modules()):
-            raise ValueError('Unexpected adapter or quantization')
+        model,model_info=load_merged(args.checkpoint,baseline)
         storages={p.untyped_storage().data_ptr():p.untyped_storage().nbytes() for p in model.parameters()}
         src=Path(inspect.getfile(type(model)))
         (args.output/'installed-modeling-idefics3.py').write_bytes(src.read_bytes())
         write_json(args.output/'model-runtime.json',dict(parameter_storage_bytes=sum(storages.values()),
-            resident_allocated_bytes=torch.cuda.memory_allocated(),model_class=type(model).__name__,
+            resident_allocated_bytes=torch.cuda.memory_allocated(),**model_info,
             source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
-            all_parameters_fp16_cuda=True,plain_merged_model=True,
+            all_parameters_fp16_cuda=model_info['all_parameters_fp16'],plain_merged_model=not model_info['quantized_modules'],
             processor=json.loads(processor.image_processor.to_json_string())))
         messages=[{'role':'user','content':[{'type':'image'},{'type':'text','text':baseline['prompt']}]}]
         prompt=processor.apply_chat_template(messages,add_generation_prompt=True)

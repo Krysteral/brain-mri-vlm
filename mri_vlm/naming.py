@@ -19,6 +19,8 @@ SLUGS = {
     'step7': 'stage-profile',
     'step8': 'image-size',
     'step9': 'label-scoring',
+    'step10': 'quantization',
+    'step12': 'combined',
 }
 
 # W&B display names. New runs append the Slurm job ID so repeated runs stay distinguishable.
@@ -40,6 +42,8 @@ TITLES = {
     ('step8', 'evidence'): 'Verify the image-size timings and predictions',
     ('step9', 'run'): 'Compare generated answers with label scoring at 1,024 px',
     ('step9', 'evidence'): 'Verify the label-scoring timings and predictions',
+    ('step10', 'run'): 'Compare merged FP16, INT8 and NF4 weights',
+    ('step12', 'run'): 'Measure the combined image-size and label-scoring speedup',
 }
 
 

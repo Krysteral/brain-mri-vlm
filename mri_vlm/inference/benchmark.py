@@ -13,6 +13,7 @@ from mri_vlm import naming
 from mri_vlm.common import PREPARED, read_csv, REPO
 from mri_vlm.inference.evaluate import parse_prediction, runtime_snapshot, score_predictions, select_sample, write_json
 from mri_vlm.inference.label_scoring import label_token_ids, score_batch
+from mri_vlm.inference.merged import load_merged
 from mri_vlm.inference.prediction_check import verify_predictions
 from mri_vlm.inference.workload import scheduled_batch, summarize, trim_after_eos, workload
 
@@ -126,7 +127,7 @@ def telemetry():
 
 def main():
     import torch
-    from transformers import AutoModelForImageTextToText, AutoProcessor
+    from transformers import AutoProcessor
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', choices=['audit','sweep','baseline','quality'], required=True)
     parser.add_argument('--batch-size', type=int, default=1)
@@ -164,15 +165,9 @@ def main():
         configure_processor(processor, cfg)
         check_decode(processor, cfg)
         write_json(args.output/'processor.json', json.loads(processor.image_processor.to_json_string()))
-        model = AutoModelForImageTextToText.from_pretrained(args.checkpoint, local_files_only=True,
-                    dtype=torch.float16, attn_implementation=cfg['attention'], use_safetensors=True).to('cuda').eval()
-        if any(p.dtype != torch.float16 or str(p.device) != 'cuda:0' for p in model.parameters()):
-            raise ValueError('Expected plain FP16 weights entirely on cuda:0')
-        if any(hasattr(m, 'lora_A') or type(m).__name__ in ('Linear4bit','Linear8bitLt') for m in model.modules()):
-            raise ValueError('Expected the merged, unquantized model')
-        write_json(args.output/'model-runtime.json', dict(model_class=type(model).__name__,
-                   parameters=sum(p.numel() for p in model.parameters()), all_parameters_fp16=True,
-                   all_parameters_cuda0=True, remaining_lora_modules=0))
+        model, model_info = load_merged(args.checkpoint, cfg)
+        model_info['parameters'] = sum(p.numel() for p in model.parameters())
+        write_json(args.output/'model-runtime.json', model_info)
         rows = sorted(read_csv(args.prepared/'validation.csv'), key=lambda r:r['path'])
         messages = [{'role':'user','content':[{'type':'image'},{'type':'text','text':cfg['prompt']}]}]
         prompt = processor.apply_chat_template(messages, add_generation_prompt=True)

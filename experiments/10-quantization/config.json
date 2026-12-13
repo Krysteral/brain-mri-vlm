@@ -1,0 +1,13 @@
+{
+  "stage": "step10",
+  "variants": ["baseline", "int8", "nf4"],
+  "trial_orders": [["baseline", "int8", "nf4"], ["int8", "nf4", "baseline"], ["nf4", "baseline", "int8"]],
+  "batch_size": 4,
+  "seeds": [42, 43, 44],
+  "warmup_batches": 10,
+  "measured_batches": 50,
+  "stage_batches_per_trial": 10,
+  "quality_max_macro_f1_drop": 0.02,
+  "quality_max_invalid_count": 0,
+  "scope": "Merged LoRA at 2048 px, greedy generation. Change only weight precision. Validation only."
+}

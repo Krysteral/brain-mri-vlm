@@ -139,11 +139,22 @@ MRI_RUN_DIR=experiments/03-precision-check/runs/<job-id> \
 | Stage profiling | `experiments/07-stage-profile/run.sbatch` | `mri_vlm.experiments.stage_profile.run` |
 | Image-size comparison | `experiments/08-image-size/run.sbatch` | `mri_vlm.experiments.image_size.run` |
 | Decode: generate vs label scoring (1,024 px) | `experiments/09-label-scoring/run.sbatch` | `mri_vlm.experiments.label_scoring.run` |
+| FP16 vs INT8 vs NF4 at 2,048 px | `experiments/10-quantization/run.sbatch` | `mri_vlm.experiments.comparison.run` |
+| Matched image-size and decode comparison | `experiments/12-combined/run.sbatch` | `mri_vlm.experiments.comparison.run` |
 | Clean-room install from the pins | `experiments/00-fresh-install/run.sbatch` | (shell checks, then `mri_vlm.inference.evaluate`) |
 
-Commit your changes before submitting. Every launcher copies the tracked files (`git ls-files`) into the run folder, and each publisher checks that copy against the commit.
+Commit changes before submitting. The Slurm launchers archive the source used for each run. Quantization and the combined benchmark save it as `source.tar` alongside the Git revision.
 
 GPU entry points require a Slurm allocation and the RTX A6000 named in `experiments/03-precision-check/config.json`. Another GPU needs its own recorded configuration, and its timings are not comparable with the A6000 runs. Don't set `SLURM_JOB_ID` by hand to bypass the check.
+
+### Validation and final evaluation
+
+Run each three-way comparison in a single A6000 allocation. The order rotates across seeds 42, 43 and 44. Each variant gets 150 measured batches, a separate five-stage profile and all 579 validation images. The combined benchmark measures the full change from 2,048 px generation to 1,024 px label scoring directly. Use only the uninstrumented timings for speedups.
+
+```bash
+sbatch experiments/10-quantization/run.sbatch
+sbatch experiments/12-combined/run.sbatch
+```
 
 ## Local development
 

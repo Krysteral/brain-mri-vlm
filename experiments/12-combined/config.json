@@ -1,0 +1,13 @@
+{
+  "stage": "step12",
+  "variants": ["baseline", "image1024", "combined"],
+  "trial_orders": [["baseline", "image1024", "combined"], ["image1024", "combined", "baseline"], ["combined", "baseline", "image1024"]],
+  "batch_size": 4,
+  "seeds": [42, 43, 44],
+  "warmup_batches": 10,
+  "measured_batches": 50,
+  "stage_batches_per_trial": 10,
+  "quality_max_macro_f1_drop": 0.02,
+  "quality_max_invalid_count": 0,
+  "scope": "Merged FP16. Compare 2048 px generation, 1024 px generation and 1024 px label scoring on one GPU. Validation only."
+}
