@@ -1,0 +1,5 @@
+image1024 reproduced all 579 Step 9 predictions and tokens
+combined reproduced all 579 Step 9 predictions and tokens
+Verified ResNet checkpoint and reproduced all 579 predictions on cluster CPU
+Loaded verified offline zero-shot checkpoint and processor
+Frozen: ['zero_shot', 'resnet18', 'baseline', 'image1024', 'combined'] 940b59b2d7e7bb03a8ef72f952c4b7dc67fcf8ed78430bbc7f85cd30cff32629

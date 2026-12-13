@@ -1,0 +1,4 @@
+JobIDRaw|JobName|Partition|State|ExitCode|Elapsed|Start|End|NodeList|AllocCPUS|ReqMem|AllocTRES|MaxRSS
+14397906|mri-verify-freeze|short|COMPLETED|0:0|00:01:47|2026-12-13T16:54:09|2026-12-13T16:55:56|ins072|4|8G|billing=4,cpu=4,mem=8G,node=1|
+14397906.batch|batch||COMPLETED|0:0|00:01:47|2026-12-13T16:54:09|2026-12-13T16:55:56|ins072|4||cpu=4,mem=8G,node=1|911856K
+14397906.extern|extern||COMPLETED|0:0|00:01:47|2026-12-13T16:54:09|2026-12-13T16:55:56|ins072|4||billing=4,cpu=4,mem=8G,node=1|
