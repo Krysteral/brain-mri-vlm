@@ -18,6 +18,7 @@ SLUGS = {
     'step6': 'baseline-benchmark',
     'step7': 'stage-profile',
     'step8': 'image-size',
+    'step9': 'label-scoring',
 }
 
 # W&B display names. New runs append the Slurm job ID so repeated runs stay distinguishable.
@@ -37,6 +38,8 @@ TITLES = {
     ('step7', 'evidence'): 'Archive the verified FP16 profiles and GPU traces',
     ('step8', 'run'): 'Compare 2,048 px and 1,024 px MRI inputs',
     ('step8', 'evidence'): 'Verify the image-size timings and predictions',
+    ('step9', 'run'): 'Compare generated answers with label scoring at 1,024 px',
+    ('step9', 'evidence'): 'Verify the label-scoring timings and predictions',
 }
 
 

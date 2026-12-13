@@ -1,0 +1,20 @@
+{
+  "stage": "step9",
+  "baseline_config": "experiments/06-baseline-benchmark/config.json",
+  "reference_run": "experiments/06-baseline-benchmark/runs/13932242",
+  "image_size_run": "experiments/08-image-size/runs/13935433",
+  "processor_longest_edge": 1024,
+  "batch_size": 4,
+  "seeds": [42, 43, 44],
+  "trial_orders": [["generate", "label_scoring"], ["label_scoring", "generate"], ["generate", "label_scoring"]],
+  "label_token_ids": {"glioma": 45804, "meningioma": 21290, "notumor": 441, "pituitary": 29961},
+  "warmup_batches": 10,
+  "measured_batches": 50,
+  "stage_batches_per_trial": 10,
+  "quality_max_macro_f1_drop": 0.02,
+  "quality_max_invalid_count": 0,
+  "scope": "One isolated decode change at the selected 1,024 px budget: greedy generation versus first-token label scoring from the prefill logits. Complete timing/validation and stage diagnostics, retaining failed quality gates. No final-test inference.",
+  "timing_design": "One physical A6000 allocation, four CPU threads, fresh process per setting/seed, alternating order. Use the same balanced validation workload and timing boundary as the FP16 baseline.",
+  "wandb_entity": "coms6998-team32-fall2026",
+  "wandb_project": "brain-mri-vlm"
+}
