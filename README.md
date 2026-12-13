@@ -151,6 +151,14 @@ GPU entry points require a Slurm allocation and the RTX A6000 named in `experime
 
 ### Validation and final evaluation
 
+The team completed the held-out evaluation in [job 14397907](experiments/13-final-evaluation/runs/14397907/). For reporting, use the [saved test metrics](experiments/13-final-evaluation/summary.json) and [matched validation timings](experiments/12-combined/summary.json). You can check the saved predictions against the frozen manifests without running inference again.
+
+```bash
+python -m mri_vlm.experiments.final_evaluation.verify --run-dir experiments/13-final-evaluation/runs/14397907
+```
+
+#### Reproducing the study
+
 Run each three-way comparison in a single A6000 allocation. The order rotates across seeds 42, 43 and 44. Each variant gets 150 measured batches, a separate five-stage profile and all 579 validation images. The combined benchmark measures the full change from 2,048 px generation to 1,024 px label scoring directly. Use only the uninstrumented timings for speedups.
 
 ```bash
