@@ -140,6 +140,7 @@ MRI_RUN_DIR=experiments/03-precision-check/runs/<job-id> \
 | Image-size comparison | `experiments/08-image-size/run.sbatch` | `mri_vlm.experiments.image_size.run` |
 | Decode: generate vs label scoring (1,024 px) | `experiments/09-label-scoring/run.sbatch` | `mri_vlm.experiments.label_scoring.run` |
 | FP16 vs INT8 vs NF4 at 2,048 px | `experiments/10-quantization/run.sbatch` | `mri_vlm.experiments.comparison.run` |
+| ResNet-18 quality reference | Python command below | `mri_vlm.experiments.resnet18.run` |
 | Matched image-size and decode comparison | `experiments/12-combined/run.sbatch` | `mri_vlm.experiments.comparison.run` |
 | Clean-room install from the pins | `experiments/00-fresh-install/run.sbatch` | (shell checks, then `mri_vlm.inference.evaluate`) |
 
@@ -154,6 +155,17 @@ Run each three-way comparison in a single A6000 allocation. The order rotates ac
 ```bash
 sbatch experiments/10-quantization/run.sbatch
 sbatch experiments/12-combined/run.sbatch
+```
+
+For a new ResNet-18 reference, use a fresh run ID and download the ImageNet weights on first use. The archived run used Apple MPS. Use `--device cuda` on an allocated GPU. This model supplies a quality comparison only. Keep the selected weights outside Git and use the same file for verification and test.
+
+```bash
+id="resnet-$(date +%Y%m%d-%H%M%S)"
+ref="experiments/11-resnet18/runs/$id"
+export MRI_RESNET="$PWD/checkpoints/resnet18/$id.pt"
+python -m mri_vlm.experiments.resnet18.run --device mps \
+  --source "$(cat logs/source-root.txt)" --output "$ref" --weights "$MRI_RESNET"
+python -m mri_vlm.experiments.resnet18.verify --run-dir "$ref" --weights "$MRI_RESNET"
 ```
 
 ## Local development
