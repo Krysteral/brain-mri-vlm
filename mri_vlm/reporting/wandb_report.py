@@ -1,5 +1,9 @@
 """Build the team's W&B results report from the logged runs.
 
+Needs wandb-workspaces (not in the cluster pins; tested with 0.4.14):
+
+    python -m pip install wandb-workspaces==0.4.14
+
 Run from the repository root with W&B authenticated:
 
     WANDB_BASE_URL=https://api.forge.coreweave.com python -m mri_vlm.reporting.wandb_report --save
