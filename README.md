@@ -142,9 +142,10 @@ MRI_RUN_DIR=experiments/03-precision-check/runs/<job-id> \
 | FP16 vs INT8 vs NF4 at 2,048 px | `experiments/10-quantization/run.sbatch` | `mri_vlm.experiments.comparison.run` |
 | ResNet-18 quality reference | Python command below | `mri_vlm.experiments.resnet18.run` |
 | Matched image-size and decode comparison | `experiments/12-combined/run.sbatch` | `mri_vlm.experiments.comparison.run` |
+| Frozen test evaluation | `experiments/13-final-evaluation/run.sbatch` | `mri_vlm.experiments.final_evaluation.run` |
 | Clean-room install from the pins | `experiments/00-fresh-install/run.sbatch` | (shell checks, then `mri_vlm.inference.evaluate`) |
 
-Commit changes before submitting. The Slurm launchers archive the source used for each run. Quantization and the combined benchmark save it as `source.tar` alongside the Git revision.
+Commit changes before submitting. The Slurm launchers archive the source used for each run. Quantization, the combined benchmark and the final evaluation save it as `source.tar` alongside the Git revision.
 
 GPU entry points require a Slurm allocation and the RTX A6000 named in `experiments/03-precision-check/config.json`. Another GPU needs its own recorded configuration, and its timings are not comparable with the A6000 runs. Don't set `SLURM_JOB_ID` by hand to bypass the check.
 
@@ -167,6 +168,19 @@ python -m mri_vlm.experiments.resnet18.run --device mps \
   --source "$(cat logs/source-root.txt)" --output "$ref" --weights "$MRI_RESNET"
 python -m mri_vlm.experiments.resnet18.verify --run-dir "$ref" --weights "$MRI_RESNET"
 ```
+
+After both comparisons pass verification, set `QUANT_JOB` and `COMBINED_JOB` to their Slurm IDs. Set `ref` and `MRI_RESNET` to the chosen run and its weights on Insomnia. Use the activated environment and the pinned zero-shot model cache.
+
+```bash
+export MRI_FREEZE="$PWD/experiments/13-final-evaluation/frozen.json"
+python -m mri_vlm.experiments.final_evaluation.freeze \
+  --quant "experiments/10-quantization/runs/${QUANT_JOB:?}" \
+  --combined "experiments/12-combined/runs/${COMBINED_JOB:?}" \
+  --resnet-run "${ref:?}" --resnet "${MRI_RESNET:?}" --output "$MRI_FREEZE" &&
+  sbatch experiments/13-final-evaluation/run.sbatch
+```
+
+The plan includes zero-shot, ResNet-18, merged FP16 and every variant that passed the validation quality gate. The job verifies the plan, writes a `.started` file before inference and evaluates each model once on all 1,600 test images. Review any interruption before retrying. The final quality floor uses the measured test FP16 macro-F1 minus 0.02, with zero invalid outputs.
 
 ## Local development
 
