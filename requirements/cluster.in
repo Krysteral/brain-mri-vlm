@@ -1,7 +1,7 @@
 # See cluster.txt for the verified precision-check environment.
 # Install a matched torch/torchvision CUDA build compatible with the node driver first.
 # Preserve the independently tested data-preparation stack.
--r requirements-data.txt
+-r data.txt
 torch
 torchvision
 transformers
