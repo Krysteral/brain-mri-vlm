@@ -1,0 +1,155 @@
+{
+  "config": {
+    "batch_size": 32,
+    "epochs": 5,
+    "image_size": 224,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "selection": "Highest validation macro-F1, earliest epoch on ties",
+    "stage": "step11",
+    "weight_decay": 0.01,
+    "weights": "IMAGENET1K_V1",
+    "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "criterion": "validation macro-F1",
+  "device": "mps",
+  "epochs": [
+    {
+      "accuracy": 0.9533678756476683,
+      "epoch": 1,
+      "loss": 0.28677514174992297,
+      "macro_f1": 0.9530871711112063,
+      "seconds": 43.35403545800364
+    },
+    {
+      "accuracy": 0.9360967184801382,
+      "epoch": 2,
+      "loss": 0.0547361012341437,
+      "macro_f1": 0.9364309477659862,
+      "seconds": 33.90539233299205
+    },
+    {
+      "accuracy": 0.9447322970639033,
+      "epoch": 3,
+      "loss": 0.02466275386774152,
+      "macro_f1": 0.9450489881798598,
+      "seconds": 33.80192291599815
+    },
+    {
+      "accuracy": 0.9481865284974094,
+      "epoch": 4,
+      "loss": 0.013643375544568235,
+      "macro_f1": 0.9467727351197741,
+      "seconds": 38.16908341698581
+    },
+    {
+      "accuracy": 0.9706390328151986,
+      "epoch": 5,
+      "loss": 0.013996467253885715,
+      "macro_f1": 0.969360967853639,
+      "seconds": 36.37941604098887
+    }
+  ],
+  "finished_utc": "2026-12-13T20:29:24.258538+00:00",
+  "labels": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "manifests": {
+    "train": "70b35a87815145426cdb61c137e0bea3ccfa3c69294fa8e68ebd058841644f33",
+    "validation": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9"
+  },
+  "metrics": {
+    "accuracy": 0.9706390328151986,
+    "confusion_matrix": {
+      "columns": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary",
+        "INVALID"
+      ],
+      "counts": [
+        [
+          175,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          155,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          119,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          113,
+          0
+        ]
+      ],
+      "rows": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+      ]
+    },
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "macro_f1": 0.969360967853639,
+    "n": 579,
+    "per_class": {
+      "glioma": {
+        "f1": 0.9803921568627451,
+        "precision": 0.9943181818181818,
+        "recall": 0.9668508287292817,
+        "support": 181
+      },
+      "meningioma": {
+        "f1": 0.9717868338557993,
+        "precision": 0.9567901234567902,
+        "recall": 0.9872611464968153,
+        "support": 157
+      },
+      "notumor": {
+        "f1": 0.9635627530364372,
+        "precision": 0.9444444444444444,
+        "recall": 0.9834710743801653,
+        "support": 121
+      },
+      "pituitary": {
+        "f1": 0.9617021276595744,
+        "precision": 0.9826086956521739,
+        "recall": 0.9416666666666667,
+        "support": 120
+      }
+    }
+  },
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "predictions_sha256": "f51350fd7a7b8650157e94f615c23a9f2f120f6f67a7873294d3800509ac6dcd",
+  "python": "3.11.17",
+  "selected_epoch": 5,
+  "source_sha256": "80afea19239cafeececbf7a8651bd30513298b222ce97b74d9bc25ec026dd916",
+  "started_utc": "2026-12-13T20:26:16.938170+00:00",
+  "status": "passed",
+  "test_set_inference": false,
+  "torch": "2.9.1",
+  "torchvision": "0.24.1",
+  "train_images": 3279,
+  "validation_images": 579,
+  "weights_sha256": "4284fe84b0c75aac2e056a9778e695cf08193559876e93669ad61b30560ce259"
+}

@@ -1,0 +1,90 @@
+{
+  "criterion": "validation macro-F1",
+  "device": "mps",
+  "metrics": {
+    "accuracy": 0.9706390328151986,
+    "confusion_matrix": {
+      "columns": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary",
+        "INVALID"
+      ],
+      "counts": [
+        [
+          175,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          155,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          119,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          113,
+          0
+        ]
+      ],
+      "rows": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+      ]
+    },
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "macro_f1": 0.969360967853639,
+    "n": 579,
+    "per_class": {
+      "glioma": {
+        "f1": 0.9803921568627451,
+        "precision": 0.9943181818181818,
+        "recall": 0.9668508287292817,
+        "support": 181
+      },
+      "meningioma": {
+        "f1": 0.9717868338557993,
+        "precision": 0.9567901234567902,
+        "recall": 0.9872611464968153,
+        "support": 157
+      },
+      "notumor": {
+        "f1": 0.9635627530364372,
+        "precision": 0.9444444444444444,
+        "recall": 0.9834710743801653,
+        "support": 121
+      },
+      "pituitary": {
+        "f1": 0.9617021276595744,
+        "precision": 0.9826086956521739,
+        "recall": 0.9416666666666667,
+        "support": 120
+      }
+    }
+  },
+  "run": "experiments/11-resnet18/runs/local-mps-20261213",
+  "scope": "ImageNet-initialized ResNet-18, quality reference only. Validation selected the checkpoint. No A6000 timing or test inference.",
+  "selected_epoch": 5,
+  "status": "passed",
+  "test_set_inference": false,
+  "train_images": 3279,
+  "validation_images": 579,
+  "weights_sha256": "4284fe84b0c75aac2e056a9778e695cf08193559876e93669ad61b30560ce259"
+}
