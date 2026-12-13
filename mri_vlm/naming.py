@@ -22,6 +22,7 @@ SLUGS = {
     'step10': 'quantization',
     'step11': 'resnet18',
     'step12': 'combined',
+    'step13': 'final-evaluation',
 }
 
 # W&B display names. New runs append the Slurm job ID so repeated runs stay distinguishable.
@@ -46,6 +47,7 @@ TITLES = {
     ('step10', 'run'): 'Compare merged FP16, INT8 and NF4 weights',
     ('step11', 'run'): 'Fine-tune ResNet-18 for the accuracy reference',
     ('step12', 'run'): 'Measure the combined image-size and label-scoring speedup',
+    ('step13', 'run'): 'Evaluate frozen classifiers on the held-out test set',
 }
 
 

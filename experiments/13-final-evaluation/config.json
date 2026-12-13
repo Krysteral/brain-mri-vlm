@@ -1,0 +1,10 @@
+{
+  "stage": "step13",
+  "references": ["zero_shot", "resnet18", "baseline"],
+  "candidates": ["int8", "nf4", "image1024", "combined"],
+  "quality_max_macro_f1_drop": 0.02,
+  "quality_max_invalid_count": 0,
+  "test_images": 1600,
+  "selection": "Include the references and all variants passing the frozen validation gate. Keep failed variants in the validation report.",
+  "scope": "One holdout evaluation after freezing. No timing, tuning or checkpoint selection on test images."
+}
