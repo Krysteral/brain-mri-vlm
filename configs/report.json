@@ -1,0 +1,19 @@
+{
+  "runs": {
+    "zero_shot": "04-zero-shot/runs/13925021",
+    "lora": "05-lora-finetune/runs/13927137",
+    "benchmark": "06-baseline-benchmark/runs/13932242",
+    "profile": "07-stage-profile/runs/13933296",
+    "resize": "08-image-size/runs/13935433",
+    "scoring": "09-label-scoring/runs/14392295",
+    "quantization": "10-quantization/runs/14397904",
+    "resnet18": "11-resnet18/runs/local-mps-20261213",
+    "combined": "12-combined/runs/14397905",
+    "test": "13-final-evaluation/runs/14397907"
+  },
+  "trace_seed": 42,
+  "examples": {
+    "Testing/glioma/Te-gl_165.jpg": "e0ff0040d0c3ccf69ec8553d478d2a05ff410a4aef84307da60234ccc942e4da",
+    "Testing/meningioma/Te-aug-me_21.jpg": "46537646d88f7a47d4cf642b153dbae9f49a07dbba40ed68c9f52ac37e0da94e"
+  }
+}
