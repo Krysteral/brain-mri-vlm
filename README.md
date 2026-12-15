@@ -1,29 +1,57 @@
-# brain-mri-vlm
+# Faster SmolVLM inference for brain MRI
 
-Profile-driven inference optimization of SmolVLM-500M-Instruct for four-class brain MRI classification (glioma, meningioma, no tumor, pituitary). COMS 6998 HPML, Fall 2026, Team 32.
+COMS 6998 High Performance Machine Learning · Fall 2026 · Team 32
 
-This README covers setup and reproduction only. Results live in each run's evidence folder and in the team's [W&B project](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm).
+[Final report (PDF)](deliverables/Team32_HPML_Final_Report.pdf) · [Presentation (PPTX)](deliverables/Team32_HPML_Final_Presentation.pptx) · [W&B results dashboard](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/reports/Brain-MRI-VLM:-inference-results--VmlldzoxODQzNzM1OA==?accessToken=ehlcej2qtfaut6ai4c2o3zlhwro1tqzfr6pv1i7jj6yj7879zflv89a1ihr43kse)
 
-## Repository layout
+We measured how image size, label scoring and weight precision affect SmolVLM-500M-Instruct on four-class brain MRI classification. The labels are glioma, meningioma, no tumor and pituitary.
 
-| Path | Contents |
-| --- | --- |
-| `mri_vlm/` | All code, run as modules from the repo root: `data/` (split preparation and verification), `inference/` (evaluation, benchmark, stage profiling), `training/` (LoRA), `experiments/<name>/` (run, publish and verify each experiment) |
-| `experiments/NN-name/` | Each experiment's `config.json`, Slurm launchers (`run.sbatch`, `publish.sbatch`), `summary.json`, and archived evidence under `runs/<slurm-job-id>/` |
-| `requirements/` | `cluster.txt` (full pinned Insomnia environment), `data.txt` (data-preparation pins), `cluster.in` (unpinned inventory) |
+## Results
 
-Archived run folders are evidence. Don't edit them; a new run writes a new `runs/<job-id>/` folder.
+On one RTX A6000 with four images per batch, switching from 2,048 px greedy generation to 1,024 px label scoring gave a **3.45× speedup**. Test macro-F1 fell by 0.0141, within the project's 0.02 tolerance.
 
-## Fixed comparison protocol
+| Merged FP16 setting | Mean batch time | Images/s | Peak allocation | Validation macro-F1 | Test macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2,048 px, greedy | 1,424.63 ms | 2.81 | 2.776 GiB | 0.8563 | 0.7972 |
+| 1,024 px, greedy | 478.85 ms | 8.35 | 1.504 GiB | 0.8591 | 0.7831 |
+| 1,024 px, label scoring | 413.50 ms | 9.67 | 1.504 GiB | 0.8591 | 0.7831 |
 
-- Model: `HuggingFaceTB/SmolVLM-500M-Instruct` at revision `753c1752602b5e739af7a7fa6947a635051897a3`, LoRA fine-tuned and merged to FP16.
-- Hardware: one NVIDIA RTX A6000 on Insomnia, 4 CPU threads. Before/after comparisons run in the same allocation.
-- Batch size 4. Each of the three timing trials uses 10 warm-up batches followed by 50 measured batches.
-- Quality gate: validation macro-F1 within 0.02 of the FP16 baseline, with zero invalid outputs. The 1,600-image test set is used once, after settings are frozen on validation.
+[Job 14397905](experiments/12-combined/summary.json) timed all three settings in one allocation. Each used 50 measured batches after 10 warm-ups for each of three seeds. [Job 14397907](experiments/13-final-evaluation/summary.json) evaluated the frozen configurations on 1,600 held-out images. The two 1,024 px methods agreed on every test label. Unknown patient identities limit claims of independence across splits.
 
-## Environment on Insomnia
+## Quickstart
 
-Run setup inside a compute allocation, using your own UNI and work root:
+From the repository root, run the following with Python 3.11. It reads the saved timings and predictions and writes CSV tables to `outputs/report/`. It needs no GPU, model download or account.
+
+```bash
+python3 scripts/reproduce.py
+```
+
+To also rebuild the profiler timeline and stage plot and extract the two original example images embedded in the slides, use a separate plotting environment.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements/figures.txt
+.venv/bin/python scripts/reproduce.py --figures
+```
+
+The [run selection](configs/report.json) and [frozen split counts](configs/split-summary.json) provide inputs to the [table](src/report.py) and [figure](src/figures.py) scripts. [Experiments](experiments/) contains the original configurations, Slurm launchers, traces, logs and predictions. [Model and data code](mri_vlm/) runs from the repository root.
+
+## Data and checkpoints
+
+- [Brain Tumor MRI Dataset, version 2](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset/versions/2) by Masoud Nickparvar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The frozen split has 3,279 training, 579 validation and 1,600 test images, with 1,742 excluded.
+- [SmolVLM-500M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/tree/753c1752602b5e739af7a7fa6947a635051897a3) at the recorded revision.
+- [Split manifests](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/artifacts/dataset-manifests/brain-mri-manifests/v2) and [LoRA checkpoints with the merged FP16 model](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/artifacts/model/lora-finetune-13927137-checkpoints/v0) on W&B. Downloading the artifacts requires team access. The quickstart works offline.
+
+## Experiment setup
+
+[requirements.txt](requirements.txt) loads the [exact cluster pins](requirements/cluster.txt) for Python 3.11.18 and CUDA 12.6. The [ResNet-18 reference](experiments/11-resnet18/summary.json) used [Apple MPS with Python 3.11.17](requirements/resnet-mps.txt). Use separate environments for the GPU experiments, the MPS reference and plotting.
+
+<details>
+<summary>Cluster setup, data restoration and experiment commands</summary>
+
+### Environment on Insomnia
+
+Start a compute allocation with your own UNI and work root.
 
 ```bash
 srun --account=edu --partition=short --gres=gpu:A6000:1 \
@@ -46,7 +74,7 @@ mkdir -p "$MRI_WORK/envs" "$CONDA_PKGS_DIRS" "$PIP_CACHE_DIR" \
   "$HF_HOME" "$KAGGLEHUB_CACHE" "$TMPDIR" "$WANDB_CACHE_DIR" "$WANDB_DATA_DIR"
 ```
 
-Create the environment once:
+Create the environment once.
 
 ```bash
 git clone https://github.com/oowenn/brain-mri-vlm.git "$MRI_WORK/brain-mri-vlm"
@@ -56,18 +84,18 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda create --yes --override-channels --channel conda-forge \
   --prefix "$MRI_CONDA_ENV" python=3.11.18 pip
 conda activate "$MRI_CONDA_ENV"
-python -m pip install -r requirements/cluster.txt
+python -m pip install -r requirements.txt
 python -m pip check
 mkdir -p logs wandb
 ```
 
-`requirements/cluster.txt` pins the environment the recorded runs used: Python 3.11.18, PyTorch 2.9.1+cu126, Transformers 4.57.1, PEFT 0.17.1, bitsandbytes 0.48.2 and W&B 0.31.0. A clean install from these pins has not yet been verified. If a pin fails to install, record the difference rather than silently upgrading.
+The recorded environment passed the cluster checks. A clean reinstall on Insomnia is still unverified.
 
-When you come back after a disconnect, don't reinstall. Repeat the `export` block, then activate the environment and `cd` into the checkout.
+After reconnecting, repeat the exports, activate the environment and return to the checkout.
 
-## Data and model
+### Data and model
 
-Use the frozen split manifests rather than regenerating splits. Log in to W&B with your own account on the team `coms6998-team32-fall2026`:
+Restore the frozen split manifests. Log in with your own W&B account on the team `coms6998-team32-fall2026`.
 
 ```bash
 wandb login --host https://api.forge.coreweave.com
@@ -105,27 +133,27 @@ wandb artifact get \
   --root checkpoints/lora-finetune/13927137
 ```
 
-The launchers load `checkpoints/lora-finetune/13927137/merged-fp16` by default; set `MRI_MERGED_MODEL` to use another folder. A checkpoint restored before 18 Nov 2026 sits under `checkpoints/step5/13927137`; move it with `mv checkpoints/step5 checkpoints/lora-finetune`. The artifact's old name, `step5-13927137-checkpoints`, no longer resolves.
+The launchers load `checkpoints/lora-finetune/13927137/merged-fp16` by default. Set `MRI_MERGED_MODEL` to use another folder.
 
-The dataset is Masoud Nickparvar's [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset), Kaggle version 2, CC BY 4.0. Keep source images, weights, credentials and W&B caches out of Git.
+Keep source images, weights, credentials and W&B caches out of Git.
 
-## Run an experiment
+### Run an experiment
 
 Submit from the checkout on the login node. Each launcher activates the environment, snapshots the tracked source into its run folder, and records package checks and the GPU identity.
 
 ```bash
-cd "$MRI_WORK/brain-mri-vlm"
 export MRI_WORK="/insomnia001/depts/edu/users/$USER"
+cd "$MRI_WORK/brain-mri-vlm"
 export MRI_CONDA_ENV="$MRI_WORK/envs/smolmri"
 export WANDB_BASE_URL="https://api.forge.coreweave.com"
 mkdir -p logs
 sbatch experiments/03-precision-check/run.sbatch
 ```
 
-After the GPU job finishes, upload and verify its evidence with the matching publisher:
+To upload a completed precision check, set `JOB_ID` to its Slurm ID and run the matching publisher.
 
 ```bash
-MRI_RUN_DIR=experiments/03-precision-check/runs/<job-id> \
+MRI_RUN_DIR=experiments/03-precision-check/runs/${JOB_ID:?} \
   sbatch experiments/03-precision-check/publish.sbatch
 ```
 
@@ -166,7 +194,7 @@ sbatch experiments/10-quantization/run.sbatch
 sbatch experiments/12-combined/run.sbatch
 ```
 
-For a new ResNet-18 reference, use a fresh run ID and download the ImageNet weights on first use. The archived run used Apple MPS. Use `--device cuda` on an allocated GPU. This model supplies a quality comparison only. Keep the selected weights outside Git and use the same file for verification and test.
+For a new ResNet-18 reference, install `requirements/resnet-mps.txt` on the Mac and use a fresh run ID. The first run downloads the ImageNet weights. The archived run used Apple MPS. Use `--device cuda` on an allocated GPU. This model supplies a quality comparison only. Keep the selected weights outside Git and use the same file for verification and test.
 
 ```bash
 id="resnet-$(date +%Y%m%d-%H%M%S)"
@@ -192,15 +220,23 @@ The plan includes zero-shot, ResNet-18, merged FP16 and every variant that passe
 
 Each job verifies its own results. To publish a verified run separately, use `python -m mri_vlm.experiments.comparison.publish --run-dir "$run_dir"` with the quantization, ResNet-18, combined benchmark or final evaluation directory. For ResNet-18, include `--resnet "$MRI_RESNET"`. The publisher checks the downloaded evidence against the local files.
 
-## Local development
+</details>
 
-On a laptop without a GPU, install the pins minus the CUDA-only packages to edit code, import modules and query W&B:
+## Team
 
-```bash
-python3.11 -m venv .venv
-grep -v -E '^(--extra-index-url|nvidia-|triton|bitsandbytes|torch|torchvision)' requirements/cluster.txt > /tmp/req-local.txt
-.venv/bin/pip install torch==2.9.1 torchvision==0.24.1 -r /tmp/req-local.txt
-.venv/bin/python -m mri_vlm.environment
-```
+| Member | Project area listed in the presentation |
+| --- | --- |
+| Owen Shi | Data audit and split manifests |
+| Chengshun Tan | Timing, profiling and final evaluation |
+| Ai Hsiao | LoRA and quantization (proposed role) |
+| Trung Kien Giang | Label scoring, tracking and installation |
 
-The environment check reports that CUDA is unavailable, which is expected without a GPU.
+## License
+
+The team's original code is available under the [MIT License](LICENSE). The dataset, models and third-party code retain their own licenses.
+
+## AI Use Disclosure
+
+The following text matches Appendix B. Its commit credits refer to the earlier repository history.
+
+OpenAI Codex assisted with planning, coding, debugging, running experiments, checking results and preparing figures. It drafted and revised the report, performance analysis, slides and speaker notes using project documents and archived outputs. Git commits credit Claude on label scoring and reproducibility. Claude also audited the numbers. Antigravity checked the report and slides against prior drafts and course instructions.
