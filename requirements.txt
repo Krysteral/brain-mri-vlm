@@ -1,0 +1,3 @@
+# Insomnia, Python 3.11.18, CUDA 12.6. These are the installed versions
+# recorded by jobs 14397904, 14397905 and 14397907.
+-r requirements/cluster.txt
