@@ -44,7 +44,7 @@ The [run selection](configs/report.json) and [frozen split counts](configs/split
 
 ## Experiment setup
 
-[requirements.txt](requirements.txt) loads the [exact cluster pins](requirements/cluster.txt) for Python 3.11.18 and CUDA 12.6. The [ResNet-18 reference](experiments/11-resnet18/summary.json) used [Apple MPS with Python 3.11.17](requirements/resnet-mps.txt). Use separate environments for the GPU experiments, the MPS reference and plotting.
+[requirements.txt](requirements.txt) loads the [exact cluster pins](requirements/cluster.txt) for Python 3.11.18 and CUDA 12.6. Training the [ResNet-18 reference](experiments/11-resnet18/summary.json) used [Apple MPS with Python 3.11.17](requirements/resnet-mps.txt). Use separate environments for the GPU experiments, the MPS reference and plotting.
 
 <details>
 <summary>Cluster setup, data restoration and experiment commands</summary>
@@ -171,9 +171,10 @@ MRI_RUN_DIR=experiments/03-precision-check/runs/${JOB_ID:?} \
 | ResNet-18 quality reference | Python command below | `mri_vlm.experiments.resnet18.run` |
 | Matched image-size and decode comparison | `experiments/12-combined/run.sbatch` | `mri_vlm.experiments.comparison.run` |
 | Frozen test evaluation | `experiments/13-final-evaluation/run.sbatch` | `mri_vlm.experiments.final_evaluation.run` |
+| ResNet-18 validation timing and memory | `experiments/14-resnet18-benchmark/run.sbatch` | `mri_vlm.experiments.resnet18.benchmark` |
 | Clean-room install from the pins | `experiments/00-fresh-install/run.sbatch` | (shell checks, then `mri_vlm.inference.evaluate`) |
 
-Commit changes before submitting. The Slurm launchers archive the source used for each run. Quantization, the combined benchmark and the final evaluation save it as `source.tar` alongside the Git revision.
+Commit changes before submitting. The Slurm launchers archive the source used for each run. The quantization, combined, final evaluation and ResNet-18 benchmark jobs save it as `source.tar` alongside the Git revision.
 
 GPU entry points require a Slurm allocation and the RTX A6000 named in `experiments/03-precision-check/config.json`. Another GPU needs its own recorded configuration, and its timings are not comparable with the A6000 runs. Don't set `SLURM_JOB_ID` by hand to bypass the check.
 
@@ -185,6 +186,19 @@ The team completed the held-out evaluation in [job 14397907](experiments/13-fina
 python -m mri_vlm.experiments.final_evaluation.verify --run-dir experiments/13-final-evaluation/runs/14397907
 ```
 
+#### Time the saved ResNet-18 classifier
+
+On Insomnia, point `MRI_RESNET` at the [selected epoch 5 checkpoint](experiments/11-resnet18/runs/local-mps-20261213/run.json). The weights are external. The launcher checks their SHA-256 and the validation manifest before timing. Use the archived checkpoint to reproduce this run. Training again can produce different weights.
+
+```bash
+export MRI_RESNET="$PWD/checkpoints/resnet18/local-mps-20261213.pt"
+sbatch experiments/14-resnet18-benchmark/run.sbatch
+```
+
+This job uses the classifier's original 224 × 224 inputs and FP32 weights. It replays the [SmolVLM validation batches](experiments/12-combined/runs/14397905/) in order on one RTX A6000 with four CPU threads. Seeds 42, 43 and 44 each have 10 warm-up batches and 50 measured batches of four. Batches reuse images, giving 600 measured image visits across 305 distinct validation scans.
+
+The timer runs from reading the files to returning four labels on the CPU, with CUDA synchronization at both ends. Peak memory is the maximum PyTorch allocation across measured batches, including the resident model. The run checks every predicted label against the saved validation predictions. It writes `timings.jsonl`, `summary.json` and environment records to `experiments/14-resnet18-benchmark/runs/<job-id>/`.
+
 #### Reproducing the study
 
 Run each three-way comparison in a single A6000 allocation. The order rotates across seeds 42, 43 and 44. Each variant gets 150 measured batches, a separate five-stage profile and all 579 validation images. The combined benchmark measures the full change from 2,048 px generation to 1,024 px label scoring directly. Use only the uninstrumented timings for speedups.
@@ -194,7 +208,7 @@ sbatch experiments/10-quantization/run.sbatch
 sbatch experiments/12-combined/run.sbatch
 ```
 
-For a new ResNet-18 reference, install `requirements/resnet-mps.txt` on the Mac and use a fresh run ID. The first run downloads the ImageNet weights. The archived run used Apple MPS. Use `--device cuda` on an allocated GPU. This model supplies a quality comparison only. Keep the selected weights outside Git and use the same file for verification and test.
+For a new ResNet-18 reference, install `requirements/resnet-mps.txt` on the Mac and use a fresh run ID. The first run downloads the ImageNet weights. The archived run used Apple MPS. Use `--device cuda` on an allocated GPU. Keep the selected weights outside Git and use the same file for verification and test.
 
 ```bash
 id="resnet-$(date +%Y%m%d-%H%M%S)"
