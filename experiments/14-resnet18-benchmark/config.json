@@ -1,0 +1,6 @@
+{
+  "training_run": "11-resnet18/runs/local-mps-20261213",
+  "workload_run": "12-combined/runs/14397905",
+  "precision": "float32",
+  "scope": "Validation only. Time image reads through CPU labels, including preprocessing, transfers and classification. Exclude model loading, verification and logging."
+}
