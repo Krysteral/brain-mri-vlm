@@ -2,7 +2,7 @@
 
 COMS 6998 High Performance Machine Learning · Fall 2026 · Team 32
 
-[Final report (PDF)](deliverables/Team32_HPML_Final_Report.pdf) · [Presentation (PPTX)](deliverables/Team32_HPML_Final_Presentation.pptx) · [W&B results dashboard](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/reports/Brain-MRI-VLM:-inference-results--VmlldzoxODQzNzM1OA==?accessToken=ehlcej2qtfaut6ai4c2o3zlhwro1tqzfr6pv1i7jj6yj7879zflv89a1ihr43kse)
+[Presentation (PPTX)](deliverables/Team32_HPML_Final_Presentation.pptx) · [W&B results dashboard](https://forge.coreweave.com/wandb/coms6998-team32-fall2026/brain-mri-vlm/reports/Brain-MRI-VLM:-inference-results--VmlldzoxODQzNzM1OA==?accessToken=ehlcej2qtfaut6ai4c2o3zlhwro1tqzfr6pv1i7jj6yj7879zflv89a1ihr43kse)
 
 We measured how image size, label scoring and weight precision affect SmolVLM-500M-Instruct on four-class brain MRI classification. The labels are glioma, meningioma, no tumor and pituitary.
 
@@ -261,6 +261,6 @@ The team's original code is available under the [MIT License](LICENSE). The data
 
 ## AI Use Disclosure
 
-The following text matches Appendix B. Its commit credits refer to the earlier repository history.
+The commit credits below refer to the earlier repository history.
 
 OpenAI Codex assisted with planning, coding, debugging, running experiments, checking results and preparing figures. It drafted and revised the report, performance analysis, slides and speaker notes using project documents and archived outputs. Git commits credit Claude on label scoring and reproducibility. Claude also audited the numbers. Antigravity checked the report and slides against prior drafts and course instructions.
