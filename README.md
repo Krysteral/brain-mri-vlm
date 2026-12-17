@@ -18,6 +18,16 @@ On one RTX A6000 with four images per batch, switching from 2,048 px greedy gene
 
 [Job 14397905](experiments/12-combined/summary.json) timed all three settings in one allocation. Each used 50 measured batches after 10 warm-ups for each of three seeds. [Job 14397907](experiments/13-final-evaluation/summary.json) evaluated the frozen configurations on 1,600 held-out images. The two 1,024 px methods agreed on every test label. Unknown patient identities limit claims of independence across splits.
 
+### ResNet-18 reference
+
+[Job 14472150](experiments/14-resnet18-benchmark/summary.json) measured the [epoch 5 classifier](experiments/11-resnet18/summary.json) on an RTX A6000. Each batch included reading four scans, resizing them to 224 × 224, running the FP32 model and returning four labels to the CPU.
+
+| Mean batch time | Median | 95th percentile | Images/s | Peak GPU allocation | Validation macro-F1 | Test macro-F1 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 21.17 ms | 20.02 ms | 27.46 ms | 188.97 | 0.077 GiB (79.2 MiB) | 0.9694 | 0.9038 |
+
+The [150 measured batches](experiments/14-resnet18-benchmark/runs/14472150/timings.jsonl) used the same scans in the same order as the SmolVLM benchmark. The jobs ran on separate nodes, so the speedup column in `timing.csv` stays blank for ResNet-18. The F1 scores come from the original validation and held-out evaluations.
+
 ## Quickstart
 
 From the repository root, run the following with Python 3.11. It reads the saved timings and predictions and writes CSV tables to `outputs/report/`. It needs no GPU, model download or account.

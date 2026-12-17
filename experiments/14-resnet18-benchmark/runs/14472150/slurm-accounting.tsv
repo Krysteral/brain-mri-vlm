@@ -1,0 +1,4 @@
+JobIDRaw|JobName|Partition|State|ExitCode|Elapsed|Submit|Start|End|NodeList|AllocCPUS|ReqMem|AllocTRES|MaxRSS
+14472150|mri-resnet18|short|COMPLETED|0:0|00:01:16|2026-12-16T17:49:58|2026-12-16T19:17:16|2026-12-16T19:18:32|ins090|4|16G|billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|
+14472150.batch|batch||COMPLETED|0:0|00:01:16|2026-12-16T19:17:16|2026-12-16T19:17:16|2026-12-16T19:18:32|ins090|4||cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|489044K
+14472150.extern|extern||COMPLETED|0:0|00:01:16|2026-12-16T19:17:16|2026-12-16T19:17:16|2026-12-16T19:18:32|ins090|4||billing=4,cpu=4,gres/gpu:a6000=1,gres/gpu=1,mem=16G,node=1|

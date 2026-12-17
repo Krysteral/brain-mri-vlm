@@ -9,7 +9,8 @@
     "quantization": "10-quantization/runs/14397904",
     "resnet18": "11-resnet18/runs/local-mps-20261213",
     "combined": "12-combined/runs/14397905",
-    "test": "13-final-evaluation/runs/14397907"
+    "test": "13-final-evaluation/runs/14397907",
+    "resnet18_benchmark": "14-resnet18-benchmark/runs/14472150"
   },
   "trace_seed": 42,
   "examples": {

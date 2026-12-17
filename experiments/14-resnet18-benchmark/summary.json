@@ -1,0 +1,51 @@
+{
+  "config": {
+    "precision": "float32",
+    "scope": "Validation only. Time image reads through CPU labels, including preprocessing, transfers and classification. Exclude model loading, verification and logging.",
+    "training_run": "11-resnet18/runs/local-mps-20261213",
+    "workload_run": "12-combined/runs/14397905"
+  },
+  "gpu": "NVIDIA RTX A6000",
+  "hostname": "ins090",
+  "image_size": 224,
+  "selected_epoch": 5,
+  "slurm_job_id": "14472150",
+  "test_set_inference": false,
+  "timing": {
+    "batch_size": 4,
+    "images": 600,
+    "mean_amortized_image_ms": 5.291970341666667,
+    "mean_batch_ms": 21.167881366666666,
+    "measurements": 150,
+    "p50_amortized_image_ms": 5.004340125000001,
+    "p50_batch_ms": 20.017360500000002,
+    "p95_amortized_image_ms": 6.864718412499992,
+    "p95_batch_ms": 27.45887364999997,
+    "peak_allocated_bytes": 83041792,
+    "peak_reserved_bytes": 100663296,
+    "throughput_images_s": 188.965533711789,
+    "trial_mean_batch_ms_std": 0.4104179774067647,
+    "trials": [
+      {
+        "mean_batch_ms": 20.92980052,
+        "samples": 50,
+        "throughput_images_s": 191.11505607412258,
+        "trial": 0
+      },
+      {
+        "mean_batch_ms": 21.64178944,
+        "samples": 50,
+        "throughput_images_s": 184.82759991218174,
+        "trial": 1
+      },
+      {
+        "mean_batch_ms": 20.93205414,
+        "samples": 50,
+        "throughput_images_s": 191.09447994194804,
+        "trial": 2
+      }
+    ]
+  },
+  "validation_manifest_sha256": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9",
+  "weights_sha256": "4284fe84b0c75aac2e056a9778e695cf08193559876e93669ad61b30560ce259"
+}

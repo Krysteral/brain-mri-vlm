@@ -1,0 +1,80 @@
+No broken requirements found.
+{
+  "python": "3.11.18",
+  "packages": {
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1+cu126",
+    "transformers": "4.57.1",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.48.2",
+    "Pillow": "13.0.0",
+    "ImageHash": "4.3.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "wandb": "0.31.0"
+  },
+  "torch_cuda_build": "12.6",
+  "cuda_available": true
+}
+{"device": 0, "name": "NVIDIA RTX A6000", "compute_capability": [8, 6], "total_memory_bytes": 50897289216}
+FP16 CUDA smoke check passed. Model, merge and quantization checks remain.
+Verified 1000/7200 source images
+Verified 2000/7200 source images
+Verified 3000/7200 source images
+Verified 4000/7200 source images
+Verified 5000/7200 source images
+Verified 6000/7200 source images
+Verified 7000/7200 source images
+Verified the frozen splits and all 7,200 source images
+{
+  "config": {
+    "training_run": "11-resnet18/runs/local-mps-20261213",
+    "workload_run": "12-combined/runs/14397905",
+    "precision": "float32",
+    "scope": "Validation only. Time image reads through CPU labels, including preprocessing, transfers and classification. Exclude model loading, verification and logging."
+  },
+  "timing": {
+    "batch_size": 4,
+    "measurements": 150,
+    "images": 600,
+    "mean_batch_ms": 21.167881366666666,
+    "p50_batch_ms": 20.017360500000002,
+    "p95_batch_ms": 27.45887364999997,
+    "mean_amortized_image_ms": 5.291970341666667,
+    "p50_amortized_image_ms": 5.004340125000001,
+    "p95_amortized_image_ms": 6.864718412499992,
+    "throughput_images_s": 188.965533711789,
+    "peak_allocated_bytes": 83041792,
+    "peak_reserved_bytes": 100663296,
+    "trials": [
+      {
+        "trial": 0,
+        "samples": 50,
+        "mean_batch_ms": 20.92980052,
+        "throughput_images_s": 191.11505607412258
+      },
+      {
+        "trial": 1,
+        "samples": 50,
+        "mean_batch_ms": 21.64178944,
+        "throughput_images_s": 184.82759991218174
+      },
+      {
+        "trial": 2,
+        "samples": 50,
+        "mean_batch_ms": 20.93205414,
+        "throughput_images_s": 191.09447994194804
+      }
+    ],
+    "trial_mean_batch_ms_std": 0.4104179774067647
+  },
+  "image_size": 224,
+  "test_set_inference": false,
+  "validation_manifest_sha256": "4a8be8c87af0dd0a5b99a3727675908cba908c085c20dba8c2c8df4caffd0ab9",
+  "weights_sha256": "4284fe84b0c75aac2e056a9778e695cf08193559876e93669ad61b30560ce259",
+  "selected_epoch": 5,
+  "slurm_job_id": "14472150",
+  "hostname": "ins090",
+  "gpu": "NVIDIA RTX A6000"
+}
